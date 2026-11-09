@@ -14,6 +14,8 @@ You will start with whiteboarding to architect the future state of an intelligen
 - Coordinate decisions across teams
 - Use GMP guidance and competitor information to inform decisions
 - Accelerate business value with Microsoft Fabric, Foundry, Power BI, and AI working together
+- Plan how to track AI token usage and cost per agent by adding **Turnstile** as an external source of telemetry
+
 
 ### How to create a Whiteboard using an existing template URL
 
@@ -46,6 +48,8 @@ You will start with whiteboarding to architect the future state of an intelligen
    - Systems
 
 1. Design the **future state architecture** to illustrate how the proposed solution addresses business needs and technical requirements.
+
+1. In the **Future State Architecture**, add **Turnstile** as an external source of telemetry. It sits between the agents and the models and records the tokens, cost and calls for each agent, so the team can track usage and set budgets.
 
 1. Review the completed envisioning outputs and validate their alignment with the desired business outcomes.
 

@@ -3,6 +3,16 @@
 
 Now that you have completed the envisioning **Whiteboard session** and identified key business opportunities, it is time to move from ideas to a working prototype. Explore how an intelligent solution can bring the envisioned scenario to life, validate its potential, and demonstrate how it could work in practice.
 
+## What is Turnstile?
+
+Every time an AI agent calls a model, it uses tokens, and tokens cost money. **Turnstile** is an AI gateway and observability console that sits between your agents and the models they call. It records every call, so you can see which agent used how many tokens, what it cost, and set limits before costs grow out of control.
+
+In this session, you will:
+
+- Deploy **Turnstile** with GitHub Copilot.
+- Connect the Caldova Foundry agents so their calls pass through Turnstile.
+- Use the Turnstile console to view usage and cost per agent, set a budget, and review alerts.
+
 ## Rapid Prototyping using GitHub Copilot
 
 You will use GitHub Copilot to generate ARM or Bicep templates using the Future State Architecture created during from the previous Whiteboarding exercise.
