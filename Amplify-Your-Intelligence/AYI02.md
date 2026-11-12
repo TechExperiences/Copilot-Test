@@ -550,7 +550,7 @@ Create one connection for each agent, because each connection uses one subscript
 
 ### Congratulations! You have connected the Caldova agents to Turnstile and used it to track usage and set a budget.
 
-Starting with the **Future State Architecture** from the Envisioning session, you used an intent-driven approach to progressively bring the solution to life across **Fabric IQ, Foundry IQ, and Work IQ**.
+Starting with the **Future State Architecture** from the Envisioning session, you used an intent-driven approach to progressively bring the solution to life across **Foundry IQ and connecting and evaluating using Turnstile**.
 
 Instead of manually creating and configuring every component, you described what you wanted the solution to achieve, provided the relevant architecture and requirements, and worked interactively with the AI tools to build and validate the prototype.
 
