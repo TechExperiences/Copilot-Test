@@ -557,7 +557,7 @@ Instead of manually creating and configuring every component, you described what
 Throughout the process, the tools could ask questions, request confirmation, identify issues, and help refine the implementation. This makes rapid **prototyping** an iterative conversation between your idea and the technology, rather than a sequence of purely manual configuration steps
 
 
-### Congratulations! You have successfully completed the `Rapid Prototyping using GitHub Copilot` session and validated the Microsoft IQ solution across` Fabric IQ, Foundry IQ`, and `Work IQ`.
+### Congratulations! You have successfully completed the `Rapid Prototyping using GitHub Copilot` session and validated the Microsoft IQ solution across Foundry IQ` and evaluated the token consumption using Turnstile`.
 
 
    
