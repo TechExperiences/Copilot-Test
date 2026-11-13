@@ -3,16 +3,40 @@
 
 Now that you have completed the envisioning **Whiteboard session** and identified key business opportunities, it is time to move from ideas to a working prototype. Explore how an intelligent solution can bring the envisioned scenario to life, validate its potential, and demonstrate how it could work in practice.
 
-## What is Turnstile?
+In the previous session, you explored how intelligent agents could address business challenges, interact with enterprise data, and support better decision-making. You also established the Future State Architecture that defines how these capabilities come together.
 
-Every time an AI agent calls a model, it uses tokens, and tokens cost money. **Turnstile** is an AI gateway and observability console that sits between your agents and the models they call. It records every call, so you can see which agent used how many tokens, what it cost, and set limits before costs grow out of control.
+In this session, you will take the next step: turning that architecture into a working solution using **GitHub Copilot** and **Microsoft Foundry**.
+
+As you begin building intelligent agents, however, there is another important consideration beyond their functionality.
+
+How do you understand, monitor, and manage what happens when these agents start interacting with AI models?
+
+Every interaction with a model consumes tokens, contributes to operational costs, and introduces usage that needs to be monitored. As multiple agents begin operating simultaneously, understanding which agent is consuming resources, how much each interaction costs, and whether usage is staying within defined limits becomes increasingly important.
+
+This is where Turnstile comes into the picture.
+
+## Introducing Turnstile: Bringing Visibility and Control to AI Consumption
+
+Turnstile is an AI gateway and observability console that sits between your AI agents and the models they use. It provides a centralized way to monitor model interactions, track token consumption, understand costs, and manage usage through configurable budgets and limits.
+
+Rather than treating AI consumption as something to review after the fact, Turnstile gives you visibility into these interactions as they happen.
+
+Throughout this session, you will first build two business-focused agents in Microsoft Foundry and establish their ability to answer questions using enterprise knowledge. You will then connect these agents to Turnstile to understand how their model usage differs and how consumption can be monitored and controlled.
+
+By the end of the exercise, you will have a working prototype that demonstrates not only how intelligent agents can solve business problems, but also how their AI consumption can be observed and managed.
+
+## What you will accomplish ?
 
 In this session, you will:
 
-- Use GitHub Copilot to build two Caldova agents in Microsoft Foundry: a **Launch Planning agent** and a **Supplier Terms agent**.
-- Connect both agents to **Turnstile** so their calls pass through the gateway.
-- Use the Turnstile console to see each call and its tokens, compare usage and cost per agent, and set a budget that blocks calls.
-- Optionally, deploy your own Turnstile instance with GitHub Copilot.
+- Use GitHub Copilot to build two Caldova agents in Microsoft Foundry: a Launch Planning agent and a Supplier Terms agent.
+- Ground both agents in their respective knowledge sources and validate their responses.
+- Connect both agents to Turnstile, routing their model calls through the gateway.
+- Explore model-level usage, token consumption, request traces, and estimated costs.
+- Compare consumption across the two agents and understand how model selection influences usage.
+- Configure budgets and demonstrate how Turnstile enforces consumption limits.
+
+Optionally, deploy your own Turnstile instance using GitHub Copilot.Every time an AI agent calls a model, it uses tokens, and tokens cost money. **Turnstile** is an AI gateway and observability console that sits between your agents and the models they call. It records every call, so you can see which agent used how many tokens, what it cost, and set limits before costs grow out of control.
 
 ## Rapid Prototyping using GitHub Copilot
 
@@ -648,18 +672,17 @@ Create one connection for each agent, because each connection uses one subscript
    ![](../Amplify-Your-Intelligence/Images/Turnstile_19_Image.png)
 
 1. Restore the **Monthly Token limit** to `1000000` and click **Save quota**, so the agent works again. Send the question once more to check that it answers.
+   
+### Congratulations! You have successfully completed the **Rapid Prototyping using GitHub Copilot** session.
 
-### Congratulations! You have connected the Caldova agents to Turnstile and used it to track usage and set a budget.
+Starting with the **Future State Architecture** established during the Envisioning session, you have used an intent-driven approach to progressively bring the solution to life using **Microsoft Foundry and Turnstile**.
 
-Starting with the **Future State Architecture** from the Envisioning session, you used an intent-driven approach to progressively bring the solution to life across **Foundry IQ and connecting and evaluating using Turnstile**.
+You built and validated two business-focused agents, connected them to their respective knowledge sources, and integrated them with **Turnstile** to gain visibility into model interactions, token consumption, and estimated costs.
 
-Instead of manually creating and configuring every component, you described what you wanted the solution to achieve, provided the relevant architecture and requirements, and worked interactively with the AI tools to build and validate the prototype.
+Through request tracing, usage comparisons, and budget configuration, you explored how AI workloads can be monitored and managed while balancing model capabilities, performance, and cost.
 
-Throughout the process, the tools could ask questions, request confirmation, identify issues, and help refine the implementation. This makes rapid **prototyping** an iterative conversation between your idea and the technology, rather than a sequence of purely manual configuration steps
+Throughout this journey, you worked interactively with AI tools, providing business context and implementation requirements while allowing them to suggest options, identify issues, and refine the solution.
 
+This demonstrates how **rapid prototyping** is more than simply building individual components. It is an iterative conversation between your business vision and technology, helping transform an envisioned architecture into a working solution.
 
-### Congratulations! You have successfully completed the `Rapid Prototyping using GitHub Copilot` session and validated the Microsoft IQ solution across `Foundry IQ` and evaluated the token consumption using `Turnstile`.
-
-Rapid prototyping with AI tools is an iterative conversation between your idea and the technology: the tools ask questions, request confirmation and help you refine the result.
-
-### Congratulations! You have successfully completed the `Rapid Prototyping using GitHub Copilot` session.
+**You have now taken the first step towards building intelligent, observable, and cost-conscious AI solutions that can deliver meaningful business value.**
