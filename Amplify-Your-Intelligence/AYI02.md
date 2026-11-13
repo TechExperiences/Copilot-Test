@@ -651,7 +651,14 @@ Create one connection for each agent, because each connection uses one subscript
 
 ### Congratulations! You have connected the Caldova agents to Turnstile and used it to track usage and set a budget.
 
-You started from the **Future State Architecture** and used GitHub Copilot to build two Foundry agents from a description of what you wanted, instead of configuring each component by hand. You then routed their model calls through **Turnstile**, compared a stronger and a simpler model by tokens and cost, and set a budget that blocks calls when it is used up.
+Starting with the **Future State Architecture** from the Envisioning session, you used an intent-driven approach to progressively bring the solution to life across **Foundry IQ and connecting and evaluating using Turnstile**.
+
+Instead of manually creating and configuring every component, you described what you wanted the solution to achieve, provided the relevant architecture and requirements, and worked interactively with the AI tools to build and validate the prototype.
+
+Throughout the process, the tools could ask questions, request confirmation, identify issues, and help refine the implementation. This makes rapid **prototyping** an iterative conversation between your idea and the technology, rather than a sequence of purely manual configuration steps
+
+
+### Congratulations! You have successfully completed the `Rapid Prototyping using GitHub Copilot` session and validated the Microsoft IQ solution across `Foundry IQ` and evaluated the token consumption using `Turnstile`.
 
 Rapid prototyping with AI tools is an iterative conversation between your idea and the technology: the tools ask questions, request confirmation and help you refine the result.
 
