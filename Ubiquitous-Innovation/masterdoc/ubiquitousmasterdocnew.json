@@ -18,6 +18,10 @@
       {
         "RawFilePath": "https://docs-api.cloudlabs.ai/repos/raw.githubusercontent.com/TechExperiences/Customer-Technical-Workshops/refs/heads/main/Ubiquitous-Innovation/Guide03.md",
         "Order": 4
+      },
+      {
+        "RawFilePath": "https://docs-api.cloudlabs.ai/repos/raw.githubusercontent.com/TechExperiences/Customer-Technical-Workshops/refs/heads/main/Ubiquitous-Innovation/QandA.md",
+        "Order": 5
       }      
     ]  
   }
