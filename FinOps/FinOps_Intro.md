@@ -1,6 +1,6 @@
 # 	Microsoft Technical Workshop: Build and Govern AI Agents with FinOps
 
-### Overview of Amplify Your Intelligence 
+### Overview of the FinOps Workshop 
 
 **Workshop Purpose:** This workshop helps technical teams build AI agents on Microsoft Foundry and use Turnstile to understand and control how those agents use AI models, including usage, cost and budgets. 
 
