@@ -132,15 +132,21 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
 
 1. Copy the prompt below into the chat and send.
 
-   > **To do:** Confirm the region and the deployment time.
+   > **To do:** Confirm the region and the deployment time. If Copilot still asks the questions it should not (prefix, SKU, emails), answer as in the prompt.
 
    ```
    Deploy Turnstile tag v1.4.1 from https://github.com/xuleihive/turnstile.git to my Azure subscription in a new resource group named turnstile-finops-workshop in westus2. If there is no App Service quota in that region, tell me and propose another region. First inspect the release deployment guide, check my permissions and regional quota, register the Microsoft.App resource provider if it is not registered, and run the read-only deployment plan. Do not deploy until I approve the what-if. If the deployment script cannot run on this Windows machine, tell me the exact error and propose a fix before changing anything. Never display or commit passwords, keys, tokens or credential-file contents. After deployment, verify API health, the frontend version, Function indexing, Owner login and the APIM policy. Ask me before changing any budget or other operational setting.
+
+   Clone the repository into a new folder named turnstile inside C:\miq-project and work from there, so I can see it in the VS Code Explorer. Use resourcePrefix tsws followed by the last 4 digits of my lab user ID, the Developer APIM SKU, and my signed-in Azure user email for the APIM publisher and the initial Owner. Generate the Owner password into the gitignored credentials file in that folder, never print it, and tell me only the file path.
    ```
 
-1. Review the plan that Copilot shows. When it asks for approval, confirm.
+1. Review the plan that Copilot shows. It lists the resource group **turnstile-finops-workshop**, the region and the **Developer** API Management SKU. If Copilot asks how to supply the Owner password, choose **I generate a random password into the gitignored credentials file and never print it**. When it asks for approval, type `deploy`.
 
-1. Wait for the deployment to complete. This step takes about `30-40` minutes, because API Management is the slowest resource to create. Click **Keep** to keep the files.
+   >**Note:** Turnstile creates billable resources (API Management, PostgreSQL, App Service plans, Event Hubs and storage). Do not leave them running after the lab. Pause or delete the resource group only with your instructor's approval.
+
+   > **To do (Windows fix):** On Windows the deploy script needed a patch, the `--allow-dirty` flag and an absolute `--file` path for the observer image build. Confirm with Lei how attendees get the fixed script.
+
+1. Wait for the deployment to complete. This step takes about `30-40` minutes, because API Management is the slowest resource to create. Copilot's final summary reports that API health, the frontend, the Functions and the Owner login passed. Click **Keep** to keep the files.
 
    ![](../Amplify-Your-Intelligence/Images/Turnstile_Deploy_01_Image.png)
 
@@ -151,6 +157,12 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
    ![](../Amplify-Your-Intelligence/Images/Turnstile_Deploy_02_Image.png)
 
    > **To do (screenshot):** `Turnstile_Deploy_02_Image.png` - Azure portal, resource group turnstile-finops-workshop, resource list. Delete this note after adding the image.
+
+1. In the VS Code **Explorer**, open **turnstile**, then **.turnstile**, and open **owner.credentials.json**. Copy the **Owner password** from it. The file is gitignored. Do not share it, screenshot it or commit it.
+
+   > **To do (screenshot):** `Turnstile_Deploy_03_Image.png` - Explorer showing turnstile > .turnstile > owner.credentials.json, with the file contents not visible. Delete this note after adding the image.
+
+1. Open the Turnstile address that Copilot shows (`https://api-turnstile<...>.azurewebsites.net`) and sign in with your lab user email and the Owner password. Verify that **Executive Overview** opens. These are the **Turnstile console URL** and **login** used in **Turnstile 02**.
 
 ---
 
