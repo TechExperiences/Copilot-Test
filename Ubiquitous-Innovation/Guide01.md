@@ -33,7 +33,7 @@ Whiteboarding is connected directly to Caldova's six-month market-launch story a
 
 1. Open a new browser tab in the Edge browser.
 
-1. Right-click on the following Whiteboard template link -  ["Whiteboard Template"](https://sandboxailabs1002-my.sharepoint.com/:wb:/g/personal/amplify_user_sandboxailabs1002_onmicrosoft_com/IQDmuN_zZp8aToXscfBEt9rWAQjO1NLtL1nXH-6fDirtq7I?e=wCiwCK), then select **Copy link** and then paste it on the browser tab.
+1. Right-click on the following Whiteboard template link -  ["Whiteboard Template"](https://sandboxailabs1002-my.sharepoint.com/:wb:/g/personal/amplify_user_sandboxailabs1002_onmicrosoft_com/IQDQUjdPLzUzQo1iv-tY4LvdARRep2upvaKmdhD0xfJ2soo?e=wLLcSg), then select **Copy link** and then paste it on the browser tab.
 
 1. If prompted, sign in with your ODL user credentials.
 
