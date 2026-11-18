@@ -150,7 +150,7 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
 
 > **Note:** This section is **optional**. Your instructor provides a shared Turnstile instance. If you already have the Turnstile console URL and login, skip this section and continue with **Prepare the Caldova Sample Data**.
 
-> **To do (Lei):** Confirm how attendees get the Turnstile console URL, or these deployment steps, in the lab.
+> **To do :** Confirm how attendees get the Turnstile console URL, or these deployment steps, in the lab.
 
 1. Navigate to **GitHub Copilot Chat** in VS Code and start a **new chat**.
 
@@ -200,7 +200,7 @@ The three files are provided in the **caldova-sample-data** folder inside **miq-
 - `02-product-and-demand.md`
 - `03-suppliers-and-cmos.md`
 
-> **To do (Prapti):** Confirm that the **caldova-sample-data** folder is already placed in **miq-project** on the lab VM.
+> **To do :** Confirm that the **caldova-sample-data** folder is already placed in **miq-project** on the lab VM.
 
 >**Note:** If the **caldova-sample-data** folder is already in your **miq-project**, skip **Generate the data files with GitHub Copilot (Optional)** and continue with **Upload the Data to Blob Storage**.
 
@@ -379,7 +379,7 @@ By default, a Foundry agent calls its model directly, so Turnstile cannot see th
 
 Your instructor provides a shared Turnstile instance. You need the **Turnstile console URL** and your **Turnstile login**.
 
-> **To do (Lei):** Provide the Turnstile console URL and login details for attendees, and replace the placeholders below.
+> **To do :** Provide the Turnstile console URL and login details for attendees, and replace the placeholders below.
 
 1. Open **Microsoft Edge**, click **New tab**, and paste the **Turnstile console URL (1)**: `<Turnstile console URL>`. Press **Enter**.
 
@@ -571,7 +571,7 @@ Create one connection for each agent, because each connection uses one subscript
 
    - **API key (2):** the **Primary key** of the agent's Turnstile subscription. Your instructor provides it.
 
-     > **To do (Lei):** Confirm how attendees get their subscription keys.
+     > **To do :** Confirm how attendees get their subscription keys.
    - **API key header name (3):** `Ocp-Apim-Subscription-Key`
    - **API key header value (4):** `{api_key}`
 
