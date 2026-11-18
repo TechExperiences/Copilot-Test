@@ -1,4 +1,4 @@
-# 	Microsoft Technical Workshop: Build AI Context Across People, Business & Knowledge with Microsoft IQ
+# 	Microsoft Technical Workshop: Build and Govern AI Agents with FinOps
 
 ### Overview of Amplify Your Intelligence 
 
