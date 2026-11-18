@@ -7,6 +7,7 @@
 
 ## Accessing your Sandbox Environment
 
+>Note: If you don't have access to a sandbox and would like to request one, please use the [link](https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR3spsNX35XNNoMah5pXpxkFUMVNTVlBCMEo4SUhCS1hZUUNRTEswOEpIQS4u&origin=lprLink&route=shorturl&b2b=true) to submit your request
 
 1. Once you're ready to dive in, your Virtual machine and Guide will be right at your fingertips within your web browser.
 
