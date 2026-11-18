@@ -6,7 +6,7 @@
 
 In this workshop, we will use Caldova Pharmaceutical’s accelerated NextGen Pharma launch as our business scenario. Caldova needs to determine whether it can close a 7% production-capacity gap across three plants before the November launch. We will build two agents to support that decision, and then use Turnstile to see how they use AI models, what that costs, and how to set limits.
 
-![](../FinOps/Images/AmplifyImg.png)
+![](../FinOps/Images/FinOps_Workshop_Banner.png)
 
 ## Accessing your Sandbox Environment
 
