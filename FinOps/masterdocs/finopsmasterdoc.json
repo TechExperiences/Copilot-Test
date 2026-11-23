@@ -4,15 +4,15 @@
     "Language": "English",
     "Files": [
       {
-        "RawFilePath": "https://raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Intro.md",
+        "RawFilePath": "https://docs-api.cloudlabs.ai/repos/raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Intro.md",
         "Order": 1
       },
       {
-        "RawFilePath": "https://raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Whiteboard.md",
+        "RawFilePath": "https://docs-api.cloudlabs.ai/repos/raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Whiteboard.md",
         "Order": 2
       },
       {
-        "RawFilePath": "https://raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Rapid-Prototyping.md",
+        "RawFilePath": "https://docs-api.cloudlabs.ai/repos/raw.githubusercontent.com/TechExperiences/Conversational-Technical-Workshop/refs/heads/dev/FinOps/FinOps_Rapid-Prototyping.md",
         "Order": 3
       }
     ]
