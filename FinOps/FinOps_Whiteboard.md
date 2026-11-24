@@ -5,7 +5,7 @@
 
 Whiteboarding helps technical teams quickly align on business goals, current challenges, future-state architecture, and solution priorities. It turns abstract ideas into a shared visual plan and helps accelerate decisions for AI solutions.
 
-Let’s consider Caldova Pharmaceutical’s accelerated NextGen Pharma product launch. Caldova needs to determine whether it can close a 7% production-capacity gap across three plants before the November launch. Manufacturing data, GMP guidance, market information, and organizational context need to come together to support this decision.
+Let’s consider Caldova Pharmaceutical’s accelerated NextGen Pharma product launch. Caldova needs to determine whether it can close a 7% production-capacity gap across three plants. Manufacturing data, GMP guidance, market information, and organizational context need to come together to support this decision.
 
 You will start with whiteboarding to architect the future state of an intelligent solution:
 - Assess manufacturing capacity and identify gaps across plants
@@ -16,6 +16,16 @@ You will start with whiteboarding to architect the future state of an intelligen
 - Accelerate business value with Microsoft Foundry and AI working together
 - Plan how to track AI token usage and cost per agent by adding **Turnstile** as an external source of telemetry
 
+
+### Outcome
+
+By the end of the envisioning session, participants have a shared view of **Caldova's business challenge**, the **future-state architecture**, how AI usage and cost will be tracked, and the **solution priorities** that guide the rest of the hands-on workshop.
+
+> **See what each agent uses and costs, and keep AI spend within budget.**
+
+### What Changed
+
+Whiteboarding is connected directly to Caldova's launch story and serves as the entry point to the rest of the workshop. This makes the whiteboard the beginning of one continuous journey rather than a separate activity.
 
 ### How to create a Whiteboard using an existing template URL
 
@@ -52,6 +62,24 @@ You will start with whiteboarding to architect the future state of an intelligen
 1. In the **Future State Architecture**, add **Turnstile** as an external source of telemetry. It sits between the agents and the models and records the tokens, cost and calls for each agent, so the team can track usage and set budgets.
 
 1. Review the completed envisioning outputs and validate their alignment with the desired business outcomes.
+
+### Top 5 Pain Points
+
+1. No visibility into which agent uses which model
+1. No view of tokens and cost for each agent
+1. No budgets or limits to stop overruns
+1. Unclear cost difference between a stronger and a smaller model
+1. No way to trace an individual request
+
+### Top Priorities and Success Criteria
+
+| Top Priority | Success Criteria |
+|---|---|
+| Visibility of AI usage | Requests and tokens are visible for each agent and model |
+| Cost for each agent | Cost is visible for each agent |
+| Budget control | Budgets and limits stop overruns before they happen |
+| Right model for the job | Cost is compared between a stronger and a smaller model |
+| Traceability | Individual requests can be traced |
 
 ## Next steps for the future-state architecture 
 

@@ -192,7 +192,7 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
 
 ## Prepare the Caldova Sample Data
 
-The agents in this workshop answer from the **Caldova sample data**: three short files that tell the November launch story, with a **7% production shortfall (18,900 units)**, **Plant 3** as the binding constraint, and not enough internal recovery to close the gap.
+The agents in this workshop answer from the **Caldova sample data**: three short files that tell the launch story, with a **7% production shortfall (18,900 units)**, **Plant 3** as the binding constraint, and not enough internal recovery to close the gap.
 
 The three files are provided in the **caldova-sample-data** folder inside **miq-project**:
 
@@ -215,7 +215,7 @@ The three files are provided in the **caldova-sample-data** folder inside **miq-
 1. Confirm the **Future-State-Architecture.png (1)** is attached, paste the below prompt in the chat box and click **Send (2)**.
 
    ```
-   Read the attached Caldova Pharmaceutical architecture for the November NextGen Pharma launch and generate sample data for the data sources shown in it: Plant Capacity & Commitments, Batch Schedules & Changeovers, Equipment & Fill-Finish Availability, Product & Inventory Data, Demand Forecasts, Supplier & CMO Capacity, Quality & CMO Evaluation Records, Launch & Competitive Products, and RFP Status.
+   Read the attached Caldova Pharmaceutical architecture for the NextGen Pharma launch and generate sample data for the data sources shown in it: Plant Capacity & Commitments, Batch Schedules & Changeovers, Equipment & Fill-Finish Availability, Product & Inventory Data, Demand Forecasts, Supplier & CMO Capacity, Quality & CMO Evaluation Records, Launch & Competitive Products, and RFP Status.
 
    Save them in a new folder named caldova-sample-data in this project as three Markdown files, with Markdown tables and one section per table:
    - 01-plant-and-production.md: Plant Capacity & Commitments, Batch Schedules & Changeovers, Equipment & Fill-Finish Availability.
@@ -223,7 +223,7 @@ The three files are provided in the **caldova-sample-data** folder inside **miq-
    - 03-suppliers-and-cmos.md: Supplier & CMO Capacity, Quality & CMO Evaluation Records, RFP Status.
 
    Keep shared IDs, dates and production units consistent across all tables. Include required launch production, committed production, maximum plant capacity, equipment qualification windows, fill-finish availability and feasible internal schedule recovery.
-   Generate data for the same November launch planning period across three plants, with a 7% network production shortfall (about 18,900 units), Plant 3 as the binding constraint, and insufficient internal recovery to fully close the gap. Document and validate the shortfall calculation using required launch production as the denominator. Include available capacity and qualification records for pre-qualified CMOs to support evaluating external manufacturing options. Label the data as fictional demo data.
+   Generate data for the same launch planning period across three plants, with a 7% network production shortfall (about 18,900 units), Plant 3 as the binding constraint, and insufficient internal recovery to fully close the gap. Document and validate the shortfall calculation using required launch production as the denominator. Include available capacity and qualification records for pre-qualified CMOs to support evaluating external manufacturing options. Label the data as fictional demo data.
 
    Do not use Fabric or deploy anything to Azure. At the end, show me the shortfall calculation and the contents of the folder.
    ```
@@ -290,8 +290,8 @@ In this section, you will create the first agent. It answers launch-planning que
 
    ```
    Create one Foundry agent named caldova-launch-planning-agent in my existing Foundry project, on the gpt-5.4-mini deployment, with the Caldova knowledge base created in the previous step attached through the knowledge-base MCP tool.
-   Instructions for the agent: answer launch-planning questions from the documents only, show the calculations, units and planning period, cite the file used, and never invent figures. The key questions are the November shortfall (required versus committed production), the constrained plant, feasible internal recovery, and whether external CMO capacity is needed.
-   Test once with: "What is the November production shortfall, which plant is the binding constraint, and is external CMO capacity needed?" Confirm the knowledge-base tool was called and the answer matches the data files.
+   Instructions for the agent: answer launch-planning questions from the documents only, show the calculations, units and planning period, cite the file used, and never invent figures. The key questions are the shortfall (required versus committed production), the constrained plant, feasible internal recovery, and whether external CMO capacity is needed.
+   Test once with: "What is the production shortfall, which plant is the binding constraint, and is external CMO capacity needed?" Confirm the knowledge-base tool was called and the answer matches the data files.
    Do not delete or change anything else, never print any key or password, and do not create a separate verification script. Report the agent name, ID and endpoint.
    ```
 
@@ -320,7 +320,7 @@ In this section, you will create the first agent. It answers launch-planning que
 1. In the agent **Chat**, paste the question below **(1)** and click **Send (2)**.
 
    ```
-   What is the November production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
+   What is the production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
    ```
 
    ![](../FinOps/Images/Turnstile_Agent_07_Image.png)
@@ -614,7 +614,7 @@ Create one connection for each agent, because each connection uses one subscript
    - **Launch Planning agent:**
 
      ```
-     What is the November production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
+     What is the production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
      ```
 
      The answer must still show a shortfall of **18,900 units (7.0%)**, **PLT-03** as the binding plant, and **11,500 units** uncovered after internal recovery.
@@ -672,7 +672,7 @@ Create one connection for each agent, because each connection uses one subscript
 1. Send this question in the Foundry agent chat. If the call is not blocked, send it again.
 
    ```
-   What is the November production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
+   What is the production shortfall, which plant is the binding constraint, and is external CMO capacity needed?
    ```
 
 1. When the budget is used up, the call is blocked with the error `budget_request_bound_exceeds_balance`.
