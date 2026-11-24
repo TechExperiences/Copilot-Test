@@ -66,6 +66,70 @@ You will explore how to manage AI usage by reviewing:
 - Cost differences between a stronger and a smaller model
 
 
+## Configure your Local Environment
+
+This workshop runs from your lab virtual machine and can also be run from your own machine. Use this page to confirm that you have the licenses, applications, resources, permissions, and values you need before you start.
+
+### Prerequisites
+
+#### What the exercises cover
+
+| Topic | Activities | Built / used with |
+|---|---|---|
+| Build agents faster | Prepare Visual Studio Code with GitHub Copilot, generate the Caldova sample data, and create the data files | Visual Studio Code, GitHub Copilot |
+| Ground agents in business data | Upload the Caldova documents, build knowledge bases, and create the launch-planning and supplier-terms agents | Azure AI Foundry, Azure Blob Storage, Azure AI Search, gpt-5.4, gpt-5.4-mini, text-embedding-3-small |
+| Connect agents to Turnstile | Deploy Turnstile, create a subscription for each agent, and route agent calls through the gateway | Turnstile, Azure API Management, Azure AI Foundry |
+| Track usage and control spend | Review usage and cost by agent and model, set budgets, trace a request, and compare models | Turnstile console |
+
+#### 1. Licenses
+
+| License | Required? | Why |
+|---|---|---|
+| Azure subscription | Yes | Hosts the Foundry project, storage, search, and Turnstile resources. Provided in the lab environment. |
+| GitHub Copilot | Yes | Generates the data files and deploys Turnstile from Visual Studio Code. Provided in the lab environment. |
+
+> **Note**: Microsoft Fabric and Microsoft 365 licenses are not required for this workshop.
+
+#### 2. Applications (local machine)
+
+| Application | Version | Why |
+|---|---|---|
+| Visual Studio Code | Latest | Runs GitHub Copilot and the terminal |
+| GitHub Copilot and GitHub Copilot Chat extensions | Latest | Generate data files and deploy Turnstile |
+| Git | Latest | Clones the Turnstile repository |
+
+> **Note**: In the lab virtual machine these applications are already installed.
+
+#### 3. Resources and services required
+
+| Resource | Name in this guide | Configuration notes |
+|---|---|---|
+| Resource group | `rg-caldova-iq` | Holds the Foundry project, storage, and search resources |
+| Azure AI Foundry project | `caldova-iq-project` | Hosts the two agents |
+| Models | `gpt-5.4`, `gpt-5.4-mini`, `text-embedding-3-small` | Deploy any that are missing |
+| Azure Blob Storage | Container `caldova-documents` | Stores the Caldova documents |
+| Azure AI Search | Knowledge bases `caldova-kb`, `caldova-supplier-terms-kb` | Ground the agents in your data |
+| Turnstile | Resources starting with `turnstile-finops-workshop` | Deployed by you in the Rapid Prototyping exercise |
+
+#### 4. Roles and permissions
+
+| Where | Role | Why |
+|---|---|---|
+| Azure subscription | Owner | Deploy Turnstile and create resources |
+| Turnstile console | Owner | Sign in and manage budgets and subscriptions |
+
+> **Note**: No Microsoft Graph or Fabric API permissions are required.
+
+#### 5. Values to have ready
+
+| Value | Where you get it |
+|---|---|
+| Lab user email and password | Environment tab of this lab guide |
+| Azure region for the deployment | Your choice (the guide asks for it) |
+| Turnstile console URL | Printed at the end of the deployment |
+| Turnstile Owner password | The `.turnstile` credentials file created by the deployment. Keep it private. |
+| Subscription key for each agent | Azure portal, API Management, Subscriptions |
+
 ## Accessing your Sandbox Environment
 
 
@@ -97,6 +161,14 @@ You will explore how to manage AI usage by reviewing:
 
 1. You will return to this portal in later steps. Keep the portal open and proceed with the next steps.
 
+
+### Validate Resources in Azure
+
+1. In the Azure portal, search for **Resource groups** and select it.
+
+1. Open **`rg-caldova-iq`** and confirm the Foundry project, storage account, and search service are listed.
+
+   > **Note**: If a resource is missing, you create it in the Rapid Prototyping exercise.
 
 ### Click **`Next >>`** continue to the **`Envisioning Session Using Whiteboarding`**.
 
