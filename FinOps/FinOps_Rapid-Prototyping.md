@@ -36,7 +36,7 @@ In this session, you will:
 - Compare consumption across the two agents and understand how model selection influences usage.
 - Configure budgets and demonstrate how Turnstile enforces consumption limits.
 
-Optionally, deploy your own Turnstile instance using GitHub Copilot.Every time an AI agent calls a model, it uses tokens, and tokens cost money. **Turnstile** is an AI gateway and observability console that sits between your agents and the models they call. It records every call, so you can see which agent used how many tokens, what it cost, and set limits before costs grow out of control.
+You will deploy your own Turnstile instance using GitHub Copilot. Every time an AI agent calls a model, it uses tokens, and tokens cost money. **Turnstile** is an AI gateway and observability console that sits between your agents and the models they call. It records every call, so you can see which agent used how many tokens, what it cost, and set limits before costs grow out of control.
 
 ## Rapid Prototyping using GitHub Copilot
 
@@ -144,49 +144,65 @@ You will first set up **GitHub Copilot** and then use it to build the Caldova ag
 
 ---
 
-## Turnstile (Optional): Deploy Turnstile with GitHub Copilot
+## Turnstile: Deploy Turnstile with GitHub Copilot
 
 In this section, you will deploy **Turnstile**, an AI gateway and observability console. Turnstile sits between your agents and the models they call. It records every call, so you can see tokens, cost and usage per agent, and set budgets and alerts.
 
-> **Note:** This section is **optional**. Your instructor provides a shared Turnstile instance. If you already have the Turnstile console URL and login, skip this section and continue with **Prepare the Caldova Sample Data**.
-
-> **To do:** Confirm how attendees get the Turnstile console URL, or these deployment steps, in the lab.
-
 1. Navigate to **GitHub Copilot Chat** in VS Code and start a **new chat**.
 
-1. Copy the prompt below into the chat and send.
+1. At the bottom of the chat panel, click the permissions selector (it may show **Allow all**) and select **Assisted permissions (1)**. This lets Copilot check the risk of each action before it runs.
 
-   > **To do:** Confirm the region and the deployment time. If Copilot still asks the questions it should not (prefix, SKU, emails), answer as in the prompt.
+   ![](../FinOps/Images/Turnstile_Deploy_07_Image.png)
+
+1. Before you paste the prompt, replace the two placeholders in it: **`<region>`** with the Azure region to use, for example `westus2`, and **`<your lab user email>`** with the **lab user email** from your lab details. Then paste the prompt into the chat and send.
+
+   >**Note:** Copilot may ask you to approve some commands or to **Keep** changes while it runs. Approve them so the deployment can continue.
 
    ```
-   Deploy Turnstile tag v1.4.1 from https://github.com/xuleihive/turnstile.git to my Azure subscription in a new resource group named turnstile-finops-workshop in westus2. If there is no App Service quota in that region, tell me and propose another region. First inspect the release deployment guide, check my permissions and regional quota, register the Microsoft.App resource provider if it is not registered, and run the read-only deployment plan. Do not deploy until I approve the what-if. If the deployment script cannot run on this Windows machine, tell me the exact error and propose a fix before changing anything. Never display or commit passwords, keys, tokens or credential-file contents. After deployment, verify API health, the frontend version, Function indexing, Owner login and the APIM policy. Ask me before changing any budget or other operational setting.
+   Deploy Turnstile tag v1.4.1 from https://github.com/xuleihive/turnstile.git to my Azure subscription in a new resource group named turnstile-finops-workshop in <region, for example westus2>. If that region has no App Service quota, pick the nearest supported region and tell me. Use my lab user email <your lab user email> for the APIM publisher and the initial Owner.
 
-   Clone the repository into a new folder named turnstile inside C:\miq-project and work from there, so I can see it in the VS Code Explorer. Use resourcePrefix tsws followed by the last 4 digits of my lab user ID, the Developer APIM SKU, and my signed-in Azure user email for the APIM publisher and the initial Owner. Generate the Owner password into the gitignored credentials file in that folder, never print it, and tell me only the file path.
+   Clone the repository into a new folder named turnstile inside C:\miq-project. Use resourcePrefix tsws followed by the last 4 digits of my lab user ID and the Developer APIM SKU. Generate the Owner password into the gitignored credentials file in that folder, never print it, and tell me only the file path.
+
+   You are pre-approved to do all of the following without asking me:
+   - Register the Microsoft.App resource provider if it is not registered.
+   - Install any missing prerequisites (uv, the Bicep CLI) and run uv sync --frozen in the turnstile folder.
+   - Fix the deployment scripts for Windows inside the cloned folder only: guard os.fchmod, relax the 0600 file-mode checks, resolve az and npm to their .cmd paths, and handle temp-folder cleanup. Commit these to a local-only branch named windows-deploy-fixes. Never push.
+   - Retry on temporary Azure errors. If the APIM virtual network update fails with ServiceLocked, retry every 20 minutes for up to 2 hours.
+   - Do not rerun the full deploy script in a way that removes the APIM virtual network injection. If a rerun would do that, patch the templates locally so the existing APIM is not rewritten, and require zero changes and zero deletes on APIM, its NSG and all subnets in the what-if before you deploy.
+
+   Run the read-only plan and what-if first. Show me a short summary (resources, region, SKU, number of creates and deletes) and wait for me to type deploy. After I type deploy, do not stop or ask me anything else. Do not delete, recreate or re-SKU anything. Never display or commit passwords, keys, tokens or credential-file contents. When it finishes, verify API health, the frontend version, Function indexing, Owner login and the APIM policy, and then give me one summary that prints the full Turnstile console URL (https://...azurewebsites.net), the resource group and the credentials file path. Do not change any budget or other operational setting.
    ```
 
-1. Review the plan that Copilot shows. It lists the resource group **turnstile-finops-workshop**, the region and the **Developer** API Management SKU. If Copilot asks how to supply the Owner password, choose **I generate a random password into the gitignored credentials file and never print it**. When it asks for approval, type `deploy`.
+1. Review the summary that Copilot shows. It lists the resource group **turnstile-finops-workshop**, the region, the **Developer** API Management SKU, and the number of resources to create and delete. When it asks for approval, type `deploy` and send.
 
    >**Note:** Turnstile creates billable resources (API Management, PostgreSQL, App Service plans, Event Hubs and storage). Do not leave them running after the lab. Pause or delete the resource group only with your instructor's approval.
 
-   > **To do (Windows fix):** On Windows the deploy script needed a patch, the `--allow-dirty` flag and an absolute `--file` path for the observer image build. Confirm how attendees get the fixed script.
+   >**Note:** On Windows, Copilot installs the missing tools and fixes the deployment scripts in the cloned `turnstile` folder by itself. This does not change anything outside that folder and is not pushed anywhere.
 
-1. Wait for the deployment to complete. This step takes about `30-40` minutes, because API Management is the slowest resource to create. Copilot's final summary reports that API health, the frontend, the Functions and the Owner login passed. Click **Keep** to keep the files.
+1. Wait for the deployment to complete. This step usually takes `40` minutes to `2` hours, because API Management is the slowest resource to create. If Azure reports a temporary **ServiceLocked** error, Copilot retries automatically, so do not stop or close the chat. Copilot's final summary reports that API health, the frontend, the Functions and the Owner login passed. Click **Keep** to keep the files.
 
    ![](../FinOps/Images/Turnstile_Deploy_01_Image.png)
 
-   > **To do (screenshot):** `Turnstile_Deploy_01_Image.png` - Copilot deployment summary. Delete this note after adding the image.
 
-1. Navigate to the Azure portal and open the resource group **turnstile-finops-workshop**. Verify that the resources were created, such as the API Management service, web apps and the Event Hub namespace.
+1. Navigate to the Azure portal and open **Resource groups**. Select the resource group **turnstile-finops-workshop (1)**.
 
    ![](../FinOps/Images/Turnstile_Deploy_02_Image.png)
 
-   > **To do (screenshot):** `Turnstile_Deploy_02_Image.png` - Azure portal, resource group turnstile-finops-workshop, resource list. Delete this note after adding the image.
+1. Verify that the resources were created, such as the **App Service (1)** and the **API Management service (2)**.
 
-1. In the VS Code **Explorer**, open **turnstile**, then **.turnstile**, and open **owner.credentials.json**. Copy the **Owner password** from it. The file is gitignored. Do not share it, screenshot it or commit it.
+   ![](../FinOps/Images/Turnstile_Deploy_03_Image.png)
 
-   > **To do (screenshot):** `Turnstile_Deploy_03_Image.png` - Explorer showing turnstile > .turnstile > owner.credentials.json, with the file contents not visible. Delete this note after adding the image.
+1. In the VS Code **Explorer**, open **turnstile**, then **.turnstile**, and open **owner.credentials.json (1)**. Copy the **Owner password** from it. The file is gitignored. Do not share it, screenshot it or commit it.
 
-1. Open the Turnstile address that Copilot shows (`https://api-turnstile<...>.azurewebsites.net`) and sign in with your lab user email and the Owner password. Verify that **Executive Overview** opens. These are the **Turnstile console URL** and **login** used in **Connect the Agents to Turnstile and Track Usage**.
+   ![](../FinOps/Images/Turnstile_Deploy_04_Image.png)
+
+1. Open the Turnstile console URL that Copilot printed in its final summary (`https://api-tsws<...>.azurewebsites.net`). Enter your lab user email **(1)** and the Owner password **(2)**, and click **Sign in (3)**.
+
+   ![](../FinOps/Images/Turnstile_Deploy_05_Image.png)
+
+1. Verify that **Executive Overview (1)** opens. The **Turnstile console URL** and the **login** are used in **Connect the Agents to Turnstile and Track Usage**.
+
+   ![](../FinOps/Images/Turnstile_Deploy_06_Image.png)
 
 ---
 
@@ -377,13 +393,11 @@ By default, a Foundry agent calls its model directly, so Turnstile cannot see th
 
 ### Sign in to the Turnstile console
 
-Your instructor provides a shared Turnstile instance. You need the **Turnstile console URL** and your **Turnstile login**.
+Use the Turnstile instance you deployed in the previous section. You need the **Turnstile console URL** that Copilot printed in its final summary, and your **Turnstile login**: your lab user email and the Owner password from `owner.credentials.json`.
 
-> **To do:** Provide the Turnstile console URL and login details for attendees, and replace the placeholders below.
+1. Open **Microsoft Edge**, click **New tab**, and paste the **Turnstile console URL (1)** from Copilot's final summary. Press **Enter**.
 
-1. Open **Microsoft Edge**, click **New tab**, and paste the **Turnstile console URL (1)**: `<Turnstile console URL>`. Press **Enter**.
-
-1. On **Sign in to Turnstile**, enter the **Email address (2)**: `<Turnstile email address>` and the **Password (3)**: `<Turnstile password>`, then click **Sign in (4)**.
+1. On **Sign in to Turnstile**, enter the **Email address (2)**: your lab user email, and the **Password (3)**: the Owner password from `owner.credentials.json`, then click **Sign in (4)**.
 
    ![](../FinOps/Images/Turnstile_Signin_01_Image.png)
 
@@ -427,7 +441,7 @@ The Launch Planning agent uses a **stronger model** because it reads three docum
 
 ### Register the models in Turnstile
 
-Turnstile only routes models that are registered and published. You need two models: the simple model **gpt-5.4-mini** and the stronger model **gpt-5.4**. If your instructor has already published both in your Turnstile instance, skip to **Create the Turnstile subscriptions**.
+Turnstile only routes models that are registered and published. You need two models: the simple model **gpt-5.4-mini** and the stronger model **gpt-5.4**.
 
 1. In the **Foundry portal**, click **Home (1)**. Copy the **Azure OpenAI endpoint (3)** with its copy icon, and copy the **API key** shown on the same page. Keep both for the next steps. You do not need the **Project endpoint (2)** here.
 
@@ -502,7 +516,7 @@ Create one subscription for each agent. Repeat the steps below twice:
 
    ![](../FinOps/Images/Turnstile_Sub_01_Image.png)
 
-1. In the **Azure portal**, open the resource group **turnstile-finops-workshop** and open the **API Management service** whose name starts with `apim-turnstile`. Click **Subscriptions (1)** in the left menu, then **+ Add subscription (2)**.
+1. In the **Azure portal**, open the resource group **turnstile-finops-workshop** and open the **API Management service** whose name starts with `apim-tsws`. Click **Subscriptions (1)** in the left menu, then **+ Add subscription (2)**.
 
    ![](../FinOps/Images/Turnstile_Sub_06_Image.png)
 
@@ -569,9 +583,7 @@ Create one connection for each agent, because each connection uses one subscript
 
 1. On **Authentication**, select **API key (1)** and enter:
 
-   - **API key (2):** the **Primary key** of the agent's Turnstile subscription. Your instructor provides it.
-
-     > **To do:** Confirm how attendees get their subscription keys.
+   - **API key (2):** the **Primary key** of the agent's Turnstile subscription. Copy it from the **Subscriptions** list of the API Management service in the Azure portal (click **...** next to the subscription, then **Show/hide keys**).
    - **API key header name (3):** `Ocp-Apim-Subscription-Key`
    - **API key header value (4):** `{api_key}`
 
