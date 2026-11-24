@@ -150,7 +150,7 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
 
 > **Note:** This section is **optional**. Your instructor provides a shared Turnstile instance. If you already have the Turnstile console URL and login, skip this section and continue with **Prepare the Caldova Sample Data**.
 
-> **To do :** Confirm how attendees get the Turnstile console URL, or these deployment steps, in the lab.
+> **To do:** Confirm how attendees get the Turnstile console URL, or these deployment steps, in the lab.
 
 1. Navigate to **GitHub Copilot Chat** in VS Code and start a **new chat**.
 
@@ -168,7 +168,7 @@ In this section, you will deploy **Turnstile**, an AI gateway and observability 
 
    >**Note:** Turnstile creates billable resources (API Management, PostgreSQL, App Service plans, Event Hubs and storage). Do not leave them running after the lab. Pause or delete the resource group only with your instructor's approval.
 
-   > **To do (Windows fix):** On Windows the deploy script needed a patch, the `--allow-dirty` flag and an absolute `--file` path for the observer image build. Confirm with Lei how attendees get the fixed script.
+   > **To do (Windows fix):** On Windows the deploy script needed a patch, the `--allow-dirty` flag and an absolute `--file` path for the observer image build. Confirm how attendees get the fixed script.
 
 1. Wait for the deployment to complete. This step takes about `30-40` minutes, because API Management is the slowest resource to create. Copilot's final summary reports that API health, the frontend, the Functions and the Owner login passed. Click **Keep** to keep the files.
 
@@ -200,7 +200,7 @@ The three files are provided in the **caldova-sample-data** folder inside **miq-
 - `02-product-and-demand.md`
 - `03-suppliers-and-cmos.md`
 
-> **To do :** Confirm that the **caldova-sample-data** folder is already placed in **miq-project** on the lab VM.
+> **To do:** Confirm that the **caldova-sample-data** folder is already placed in **miq-project** on the lab VM.
 
 >**Note:** If the **caldova-sample-data** folder is already in your **miq-project**, skip **Generate the data files with GitHub Copilot (Optional)** and continue with **Upload the Data to Blob Storage**.
 
@@ -379,7 +379,7 @@ By default, a Foundry agent calls its model directly, so Turnstile cannot see th
 
 Your instructor provides a shared Turnstile instance. You need the **Turnstile console URL** and your **Turnstile login**.
 
-> **To do :** Provide the Turnstile console URL and login details for attendees, and replace the placeholders below.
+> **To do:** Provide the Turnstile console URL and login details for attendees, and replace the placeholders below.
 
 1. Open **Microsoft Edge**, click **New tab**, and paste the **Turnstile console URL (1)**: `<Turnstile console URL>`. Press **Enter**.
 
@@ -571,7 +571,7 @@ Create one connection for each agent, because each connection uses one subscript
 
    - **API key (2):** the **Primary key** of the agent's Turnstile subscription. Your instructor provides it.
 
-     > **To do :** Confirm how attendees get their subscription keys.
+     > **To do:** Confirm how attendees get their subscription keys.
    - **API key header name (3):** `Ocp-Apim-Subscription-Key`
    - **API key header value (4):** `{api_key}`
 
