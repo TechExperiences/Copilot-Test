@@ -3,7 +3,9 @@
 
 ### Whiteboarding
 
-Whiteboarding helps technical teams quickly align on business goals, current challenges, future-state architecture, and solution priorities. It turns abstract ideas into a shared visual plan and helps accelerate decisions for AI solutions.
+Whiteboarding helps technical and business teams align on business goals, current challenges, future-state architecture, and solution priorities. It turns ideas into a shared visual plan and establishes the foundation for the solution participants will build throughout the workshop.
+
+## Caldova Scenario
 
 Let’s consider Caldova Pharmaceutical’s accelerated NextGen Pharma product launch. Caldova needs to determine whether it can close a 7% production-capacity gap across three plants. Manufacturing data, GMP guidance, market information, and organizational context need to come together to support this decision.
 
@@ -81,7 +83,7 @@ Whiteboarding is connected directly to Caldova's launch story and serves as the 
 | Right model for the job | Cost is compared between a stronger and a smaller model |
 | Traceability | Individual requests can be traced |
 
-## Next steps for the future-state architecture 
+## Next plan for Future State Architecture 
 
 1. Once the **Future State Architecture** has been defined during the Envisioning session, the next step is to bring the proposed solution to life as a working prototype.
 
