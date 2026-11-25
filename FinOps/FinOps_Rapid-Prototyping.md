@@ -593,8 +593,6 @@ Create one connection for each agent, because each connection uses one subscript
 
    >**Note:** Copy the header name exactly. A misspelled header name returns `An employee token or a subscription key is required`. Do not share or screenshot the key.
 
-   > **To do (agent name header):** Turnstile's **Agent** filter is predefined and cannot show custom agents. Passing a custom header shows the agent name in the console instead. Confirm the header name (for example `x-agent-name`) and where it appears (likely **Request Trace**), then add a step here: click **Add header**, enter the header name and the agent name as the value, and add a screenshot. Delete this note after that.
-
 1. On **Model configuration**, click **Configure model (1)**.
 
    ![](../FinOps/Images/Turnstile_Connect_11_Image.png)
