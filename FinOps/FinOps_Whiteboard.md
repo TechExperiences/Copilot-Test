@@ -43,7 +43,7 @@ Whiteboarding is connected directly to Caldova's launch story and serves as the 
 
 1. Use the **Zoom out** option to view the Whiteboard template clearly.
 
-   ![](../FinOps/Images/AYIWhiteboardNew123.png)
+   ![](../FinOps/Images/UI_FinOps_Whiteboard_IMG.png)
 
 1. Please follow along as the **facilitator** guides you through the **Business** and **Technical** Envisioning session. During the session, you will identify key business challenges, define priorities, assess the current environment, and design a future-state solution architecture.
 
