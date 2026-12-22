@@ -1,7 +1,7 @@
 {
   "id": "get-supplier-risk-context",
   "displayName": "Get Supplier Risk Context",
-  "description": "Returns the default List rows result from each supplier, facility and risk table as strings for the calling agent.",
+  "description": "Defines blank typed response fields after retrieving the default List rows results from each supplier, facility and risk table.",
   "trigger": {
     "type": "When called by an agent",
     "inputs": [
@@ -43,8 +43,8 @@
   "response": {
     "fields": ["SupplierProfile", "FacilityProfile", "SupplierRisk", "FacilityRisk", "RiskSources"],
     "rules": [
-      "SupplierProfile, FacilityProfile, SupplierRisk and FacilityRisk are the matching Compose outputs.",
-      "RiskSources concatenates the supplier and facility risk Compose outputs.",
+      "SupplierProfile, FacilityProfile, SupplierRisk, FacilityRisk and RiskSources are declared typed outputs with blank values.",
+      "The response intentionally does not bind or propagate any Compose output as a string value.",
       "The workflow performs no filtering, relationship inference, mismatch calculation or approval decision."
     ]
   }

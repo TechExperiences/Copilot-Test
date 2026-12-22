@@ -1,7 +1,7 @@
 {
   "id": "get-dataverse-procurement-data",
   "displayName": "Dataverse Procurement Data",
-  "description": "Returns the default List rows result from the RFP Requirement table as a string for a calling agent.",
+  "description": "Defines a blank typed response field after retrieving the default List rows result from the RFP Requirement table.",
   "trigger": {
     "type": "When called by an agent",
     "inputs": []
@@ -19,7 +19,7 @@
     "contentType": "text/plain",
     "fields": ["ProcurementData"],
     "rules": [
-      "ProcurementData is the Compose output.",
+      "ProcurementData is a declared typed output with a blank value; the Compose output is not propagated.",
       "The workflow does not filter, sort, infer RFP context, or make procurement decisions."
     ]
   }
