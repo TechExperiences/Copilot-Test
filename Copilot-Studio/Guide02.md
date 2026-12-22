@@ -10,11 +10,11 @@ Now that you have completed the envisioning **Whiteboard session** and identifie
 
 1. Click on the default environment **(1)** and then select your **Amplify Environment<inject key="Deployment-ID" enableCopy="false"/> (2)**.
 
-   ![](../Copilot-Studio/Images/a70.png)
+   ![](../Sandbox-Environment-Guides/Images/a70.png)
 
 1. Make sure you are in **Amplify Environment<inject key="Deployment-ID" enableCopy="false"/>** Environment.
 
-   ![](../Copilot-Studio/Images/a71.png)
+   ![](../Sandbox-Environment-Guides/Images/a71.png)
 
 1.  Open the **Agents** area from the left navigation and Select the dropdown arrow next to **New agent** then select **Agent**.
 
@@ -144,7 +144,7 @@ and Choose shows **Claude Opus 5.**
 
    ![](../Copilot-Studio/Images/savepublish.png)
 
-1. Select the **Preview** tab and In the chat input, enter the following prompt.
+1. Select the **Preview** tab and In the chat input, enter the following prompt and Click enter button.
 
    ```
    Evaluate Supplier B against CAL-CM-001 v1.0.
@@ -180,6 +180,9 @@ and Choose shows **Claude Opus 5.**
    Do not award the contract.
 
    ```
+
+   ![](../Copilot-Studio/Images/agenttest.png)
+
 1. Please Observe the response provided by Agent.
 
 ---
