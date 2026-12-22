@@ -19,7 +19,7 @@
     "contentType": "text/plain",
     "fields": ["ProcurementData"],
     "rules": [
-      "ProcurementData is a declared typed output with a blank value; the Compose output is not propagated.",
+      "ProcurementData is a declared typed output with an explicit blank value; the Compose output is not propagated.",
       "The workflow does not filter, sort, infer RFP context, or make procurement decisions."
     ]
   }
