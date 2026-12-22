@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "solutionUniqueName": "sra_supplier_risk_golden",
-  "solutionZipSha256": "9c09837e6cf477232c9a43609b3adffd6ea09d7e9eef19c24c5cdb1fb405631e",
+  "solutionZipSha256": "ac65b8e33b9c70d755d439f79d938d97fa2597428b8be0ccf15d3eb73ccc8cea",
   "components": {
     "tables": [
       "sra_rfpmaster",

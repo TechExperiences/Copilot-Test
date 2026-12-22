@@ -138,11 +138,11 @@ def supplier_risk_workflow(connection_key: str, connections: dict) -> dict:
         "Compose_Supplier_Profile": action_compose("@string(body('Get_Supplier_Master')?['value'])", run_after={"Get_Supplier_Master": ["Succeeded"]}, node_id="Compose_Supplier_Profile"),
         "Respond_to_Agent": skills_response(
             {
-                "SupplierProfile": "",
-                "FacilityProfile": "",
-                "SupplierRisk": "",
-                "FacilityRisk": "",
-                "RiskSources": "",
+                "SupplierProfile": None,
+                "FacilityProfile": None,
+                "SupplierRisk": None,
+                "FacilityRisk": None,
+                "RiskSources": None,
             },
             {"SupplierProfile": {"type": "string"}, "FacilityProfile": {"type": "string"}, "SupplierRisk": {"type": "string"}, "FacilityRisk": {"type": "string"}, "RiskSources": {"type": "string"}},
             {"Compose_Supplier_Profile": ["Succeeded"], "Compose_Facility_Profile": ["Succeeded"], "Compose_Supplier_Risk": ["Succeeded"], "Compose_Facility_Risk": ["Succeeded"]},
@@ -299,7 +299,7 @@ def procurement_workflow(connection_key: str, connections: dict) -> dict:
         "List_rows": action_list_rows(connection_key, "sra_rfprequirements", node_id="List_rows"),
         "Compose": action_compose("@string(body('List_rows')?['value'])", run_after={"List_rows": ["Succeeded"]}, node_id="Compose"),
         "Respond_to_Agent": skills_response(
-            {"ProcurementData": ""},
+            {"ProcurementData": None},
             {"ProcurementData": {"type": "string"}},
             {"Compose": ["Succeeded"]},
             "Respond_to_Agent",
