@@ -1,0 +1,126 @@
+{
+  "project": {
+    "name": "supplier-risk-agent",
+    "publisherPrefix": "sra",
+    "authProfileName": "SupplierRiskProvisioner",
+    "servicePrincipal": {
+      "enabled": true,
+      "tenantIdEnvironmentVariable": "SUPPLIER_RISK_TENANT_ID",
+      "applicationIdEnvironmentVariable": "SUPPLIER_RISK_APPLICATION_ID",
+      "clientSecretEnvironmentVariable": "SUPPLIER_RISK_CLIENT_SECRET",
+      "dataverseRole": "System Administrator"
+    },
+    "environment": {
+      "type": "Production",
+      "region": "unitedstates",
+      "currency": "USD",
+      "language": "English",
+      "environmentAdminUpnEnvironmentVariable": "SUPPLIER_RISK_ENVIRONMENT_ADMIN_UPN",
+      "environmentAdminRole": "System Administrator",
+      "namePrefix": "Studio-Workshop",
+      "domainPrefix": "studioworkshop",
+      "reuseExisting": false,
+      "securityGroupId": null
+    }
+  },
+  "solution": {
+    "uniqueName": "sra_supplier_risk_golden",
+    "artifactPath": "./artifacts/sra-supplier-risk-golden.zip",
+    "settingsPath": "./artifacts/sra-supplier-risk-golden.settings.json",
+    "contractPath": "./artifacts/sra-supplier-risk-golden.contract.json",
+    "schemaUniqueName": "sra_supplier_risk_schema",
+    "schemaArtifactPath": "./artifacts/sra-supplier-risk-schema.zip",
+    "schemaContractPath": "./artifacts/sra-supplier-risk-schema.contract.json",
+    "dataverseConnectionNamePrefix": "Supplier Risk Dataverse"
+  },
+  "data": {
+    "folder": "../Dataverse_Tables",
+    "loadMode": "upsert",
+    "tables": [
+      { "file": "01_RFP_Master.csv", "displayName": "RFP Master", "logicalName": "sra_rfpmaster", "primaryKeyColumn": "RFP ID" },
+      { "file": "02_RFP_Requirements.csv", "displayName": "RFP Requirement", "logicalName": "sra_rfprequirement", "primaryKeyColumn": "Requirement ID" },
+      { "file": "03_Supplier_Master.csv", "displayName": "Supplier Master", "logicalName": "sra_suppliermaster", "primaryKeyColumn": "Supplier ID" },
+      { "file": "04_Facility_Master.csv", "displayName": "Facility Master", "logicalName": "sra_facilitymaster", "primaryKeyColumn": "Facility ID" },
+      { "file": "Supplier_Risk_Assessment.csv", "displayName": "Supplier Risk Assessment", "logicalName": "sra_supplierriskassessment", "primaryKeyColumn": "Assessment ID" },
+      { "file": "Facility_Risk_Assessment.csv", "displayName": "Facility Risk Assessment", "logicalName": "sra_facilityriskassessment", "primaryKeyColumn": "Assessment ID" },
+      {
+        "file": "Bid Evaluation Results.csv",
+        "displayName": "Bid Evaluation Results",
+        "logicalName": "crfb0_bidevaluationresults1",
+        "publisher": {
+          "uniqueName": "crfb0_BidEvaluationData",
+          "friendlyName": "Caldova Bid Evaluation Data",
+          "customizationPrefix": "crfb0"
+        },
+        "schemaOnly": true,
+        "preserveColumnLogicalNames": true,
+        "includeInSchemaPrerequisite": false,
+        "includeInGoldenSolution": false,
+        "columnTypes": {
+          "crfb0_evaluationdate": "DateOnly",
+          "crfb0_humanreviewrequired": "Boolean"
+        },
+        "systemManagedColumns": [
+          "crfb0_bidevaluationresults1id",
+          "importsequencenumber",
+          "statuscode",
+          "statecode",
+          "timezoneruleversionnumber",
+          "utcconversiontimezonecode",
+          "versionnumber",
+          "owningbusinessunit"
+        ]
+      }
+    ],
+    "relationships": [
+      { "fromTable": "sra_rfprequirement", "fromColumn": "RFP", "toTable": "sra_rfpmaster", "toColumn": "RFP Name", "lookupName": "sra_rfp" },
+      { "fromTable": "sra_facilitymaster", "fromColumn": "Supplier", "toTable": "sra_suppliermaster", "toColumn": "Supplier Name", "lookupName": "sra_supplier" },
+      { "fromTable": "sra_supplierriskassessment", "fromColumn": "Supplier", "toTable": "sra_suppliermaster", "toColumn": "Supplier Name", "lookupName": "sra_supplier" },
+      { "fromTable": "sra_facilityriskassessment", "fromColumn": "Facility", "toTable": "sra_facilitymaster", "toColumn": "Facility Name", "lookupName": "sra_facility" }
+    ]
+  },
+  "agent": {
+    "id": "supplier-risk-agent",
+    "displayName": "Supplier Risk Agent",
+    "instructionsFile": "./instructions.md",
+    "publish": true,
+    "tools": ["get-supplier-risk-context"],
+    "knowledgeSources": [
+      {
+        "id": "caldova_supplier_risk_repository",
+        "displayName": "Caldova Supplier Risk Repository",
+        "kind": "SharePoint",
+        "siteUrl": "https://techenablementexperiences.sharepoint.com/sites/Risk-Management-CS",
+        "description": "Contains Caldova supplier profiles, supplier risk assessments, manufacturing facility profiles, audit reports and quality observations for Suppliers A, B and C. Use these documents to retrieve additional supplier and facility risk context. Prioritize approved and current assessments. Identify the source document and assessment date. Do not treat risk reports, supplier profiles or audit summaries as proof of regulatory certification. The original certificate must be inspected separately."
+      }
+    ]
+  },
+  "additionalAgents": [
+    {
+      "id": "final-recommendation-agent",
+      "displayName": "Final Recommendation Agent",
+      "instructionsFile": "./final-recommendation-instructions.md",
+      "publish": true,
+      "tools": [],
+      "knowledgeSources": []
+    }
+  ],
+  "workflows": [
+    {
+      "id": "get-supplier-risk-context",
+      "displayName": "Get Supplier Risk Context",
+      "specificationFile": "./workflow-specs/get-supplier-risk-context.json",
+      "trigger": "When called by an agent",
+      "inputs": ["SupplierID", "FacilityName", "RiskScope"],
+      "reads": ["sra_suppliermaster", "sra_facilitymaster", "sra_supplierriskassessment", "sra_facilityriskassessment"]
+    },
+    {
+      "id": "get-dataverse-procurement-data",
+      "displayName": "Dataverse Procurement Data",
+      "specificationFile": "./workflow-specs/get-dataverse-procurement-data.json",
+      "trigger": "When called by an agent",
+      "inputs": ["RFPID", "RFPVersion"],
+      "reads": ["sra_rfpmaster", "sra_rfprequirement"]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "get-supplier-risk-context",
+  "displayName": "Get Supplier Risk Context",
+  "description": "Returns the default List rows result from each supplier, facility and risk table as strings for the calling agent.",
+  "trigger": {
+    "type": "When called by an agent",
+    "inputs": [
+      { "name": "SupplierID", "type": "string", "required": false, "description": "Optional supplier identifier." },
+      { "name": "FacilityName", "type": "string", "required": false, "description": "Optional facility name." },
+      { "name": "RiskScope", "type": "string", "required": false, "allowedValues": ["Supplier", "Facility", "Supplier and Facility"], "default": "Supplier and Facility" }
+    ]
+  },
+  "branches": [
+    {
+      "id": "getFacilityMaster",
+      "operation": "List rows",
+      "table": "sra_facilitymaster",
+      "selection": "Default List rows columns; Select columns, Filter rows, Sort by and Fetch XML query are blank.",
+      "compose": "string(body('Get_Facility_Master')?['value'])"
+    },
+    {
+      "id": "getSupplierRiskAssessments",
+      "operation": "List rows",
+      "table": "sra_supplierriskassessment",
+      "selection": "Default List rows columns; Select columns, Filter rows, Sort by and Fetch XML query are blank.",
+      "compose": "string(body('Get_Supplier_Risk_Assessments')?['value'])"
+    },
+    {
+      "id": "getFacilityRiskAssessments",
+      "operation": "List rows",
+      "table": "sra_facilityriskassessment",
+      "selection": "Default List rows columns; Select columns, Filter rows, Sort by and Fetch XML query are blank.",
+      "compose": "string(body('Get_Facility_Risk_Assessments')?['value'])"
+    },
+    {
+      "id": "getSupplierMaster",
+      "operation": "List rows",
+      "table": "sra_suppliermaster",
+      "selection": "Default List rows columns; Select columns, Filter rows, Sort by and Fetch XML query are blank.",
+      "compose": "string(body('Get_Supplier_Master')?['value'])"
+    }
+  ],
+  "response": {
+    "fields": ["SupplierProfile", "FacilityProfile", "SupplierRisk", "FacilityRisk", "RiskSources"],
+    "rules": [
+      "SupplierProfile, FacilityProfile, SupplierRisk and FacilityRisk are the matching Compose outputs.",
+      "RiskSources concatenates the supplier and facility risk Compose outputs.",
+      "The workflow performs no filtering, relationship inference, mismatch calculation or approval decision."
+    ]
+  }
+}

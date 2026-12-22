@@ -1,0 +1,26 @@
+{
+  "id": "get-dataverse-procurement-data",
+  "displayName": "Dataverse Procurement Data",
+  "description": "Returns the default List rows result from the RFP Requirement table as a string for a calling agent.",
+  "trigger": {
+    "type": "When called by an agent",
+    "inputs": []
+  },
+  "dataverseActions": [
+    {
+      "id": "listRows",
+      "operation": "List rows",
+      "table": "sra_rfprequirement",
+      "selection": "Default List rows columns; Select columns, Filter rows, Sort by and Fetch XML query are blank.",
+      "compose": "string(body('List_rows')?['value'])"
+    }
+  ],
+  "response": {
+    "contentType": "text/plain",
+    "fields": ["ProcurementData"],
+    "rules": [
+      "ProcurementData is the Compose output.",
+      "The workflow does not filter, sort, infer RFP context, or make procurement decisions."
+    ]
+  }
+}

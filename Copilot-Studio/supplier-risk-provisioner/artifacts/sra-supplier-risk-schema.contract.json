@@ -1,0 +1,18 @@
+{
+  "schemaUniqueName": "sra_supplier_risk_schema",
+  "sha256": "43d0d7594964d5b1ea19a49531c5a74d789d13435bf0da5a1bbedc0d038876c0",
+  "tables": [
+    "sra_rfpmaster",
+    "sra_rfprequirement",
+    "sra_suppliermaster",
+    "sra_facilitymaster",
+    "sra_supplierriskassessment",
+    "sra_facilityriskassessment"
+  ],
+  "relationships": [
+    "sra_rfprequirement_sra_rfp",
+    "sra_facilitymaster_sra_supplier",
+    "sra_supplierriskassessment_sra_supplier",
+    "sra_facilityriskassessment_sra_facility"
+  ]
+}

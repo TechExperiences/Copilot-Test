@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "solutionUniqueName": "sra_supplier_risk_golden",
+  "solutionZipSha256": "2f6e29b5cb0c12560c0a2968d420fd4acee1502a2d2e98402d8a99833fde4568",
+  "components": {
+    "tables": [
+      "sra_rfpmaster",
+      "sra_rfprequirement",
+      "sra_suppliermaster",
+      "sra_facilitymaster",
+      "sra_supplierriskassessment",
+      "sra_facilityriskassessment"
+    ],
+    "relationships": [
+      "sra_rfp",
+      "sra_supplier",
+      "sra_supplier",
+      "sra_facility"
+    ],
+    "workflows": [
+      {
+        "id": "get-supplier-risk-context",
+        "displayName": "Get Supplier Risk Context",
+        "workflowId": "fd379399-2bfd-f111-a2d0-6045bd069d67"
+      },
+      {
+        "id": "get-dataverse-procurement-data",
+        "displayName": "Dataverse Procurement Data",
+        "workflowId": "03586e9d-2bfd-f111-a2d0-6045bd069a36"
+      }
+    ],
+    "connectionReferences": [
+      "new_sharedcommondataserviceforapps_2e439"
+    ],
+    "agents": [
+      {
+        "id": "supplier-risk-agent",
+        "agentId": "15a5d4d2-a5ad-40d9-aa60-fe2276bcea71",
+        "displayName": "Supplier Risk Agent",
+        "tools": [
+          "get-supplier-risk-context"
+        ],
+        "workflowIds": [
+          "fd379399-2bfd-f111-a2d0-6045bd069d67"
+        ],
+        "knowledgeSources": [
+          {
+            "name": "caldova_supplier_risk_repository",
+            "displayName": "Caldova Supplier Risk Repository",
+            "description": "Contains Caldova supplier profiles, supplier risk assessments, manufacturing facility profiles, audit reports and quality observations for Suppliers A, B and C. Use these documents to retrieve additional supplier and facility risk context. Prioritize approved and current assessments. Identify the source document and assessment date. Do not treat risk reports, supplier profiles or audit summaries as proof of regulatory certification. The original certificate must be inspected separately.",
+            "kind": "SharePoint",
+            "siteUrl": "https://techenablementexperiences.sharepoint.com/sites/Risk-Management-CS"
+          }
+        ]
+      },
+      {
+        "id": "final-recommendation-agent",
+        "agentId": "68e837fa-c498-4ca5-a644-f96327947c52",
+        "displayName": "Final Recommendation Agent",
+        "tools": [],
+        "workflowIds": [],
+        "knowledgeSources": []
+      }
+    ]
+  }
+}
