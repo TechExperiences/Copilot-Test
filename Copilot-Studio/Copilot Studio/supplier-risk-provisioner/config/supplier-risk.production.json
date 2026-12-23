@@ -11,7 +11,7 @@
       "dataverseRole": "System Administrator"
     },
     "environment": {
-      "type": "Production",
+      "type": "Developer",
       "region": "unitedstates",
       "currency": "USD",
       "language": "English",
