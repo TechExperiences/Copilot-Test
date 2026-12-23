@@ -451,7 +451,7 @@ $goldenSolution = Get-GoldenSolution $Config
 
 Write-Host "`nSupplier Risk provisioner"
 Write-Host "Fresh environment per execution: $(-not $configuration.project.environment.reuseExisting)"
-Write-Host "Environment type: $($configuration.project.environment.type)"
+Write-Host "Environment strategy: Developer first; $($configuration.project.environment.type) fallback"
 $allAgents = @($configuration.agent) + @($configuration.additionalAgents)
 Write-Host "Agent publication enabled: $((@($allAgents | Where-Object { $_.publish }).Count) -gt 0)"
 Write-Host "Agents in golden solution: $($allAgents.displayName -join ', ')"
