@@ -129,6 +129,51 @@ function Get-ServicePrincipalSettings($ServicePrincipalConfig) {
     return @{ TenantId = $tenantId; ApplicationId = $applicationId; ClientSecret = $clientSecret }
 }
 
+function Ensure-PowerPlatformManagementApp($ServicePrincipalSettings) {
+    if (-not $ServicePrincipalSettings) {
+        throw 'A service principal is required to register the Power Platform management application.'
+    }
+
+    $moduleName = 'Microsoft.PowerApps.Administration.PowerShell'
+    $module = Get-Module -ListAvailable -Name $moduleName | Sort-Object Version -Descending | Select-Object -First 1
+    if (-not $module) {
+        Write-Host 'Installing the Power Platform Administration PowerShell module for the current user...'
+        Install-Module -Name $moduleName -Scope CurrentUser -Repository PSGallery -Force -AllowClobber -ErrorAction Stop
+        $module = Get-Module -ListAvailable -Name $moduleName | Sort-Object Version -Descending | Select-Object -First 1
+    }
+    if (-not $module) {
+        throw 'The Power Platform Administration PowerShell module was not available after installation.'
+    }
+    Import-Module $module.Path -ErrorAction Stop
+
+    Write-Host 'Authenticating the Power Platform management module with the provisioning service principal...'
+    $authOutput = Add-PowerAppsAccount -Endpoint prod -TenantID $ServicePrincipalSettings.TenantId -ApplicationId $ServicePrincipalSettings.ApplicationId -ClientSecret $ServicePrincipalSettings.ClientSecret -UseSystemBrowser $false 2>&1
+    $authText = ($authOutput | Out-String).Replace($ServicePrincipalSettings.ClientSecret, '[REDACTED]')
+    if ($authText -match '(?im)(^|\s)(error:|failed|AADSTS\d+|authorization)') {
+        throw "Power Platform management-module authentication failed. Response: $authText"
+    }
+
+    $existing = $null
+    try {
+        $existing = Get-PowerAppManagementApp -ApplicationId $ServicePrincipalSettings.ApplicationId -ErrorAction Stop
+    } catch {
+        # A missing registration is the only expected lookup failure. New-PowerAppManagementApp below provides the authoritative result.
+        $existing = $null
+    }
+    if ($existing) {
+        Write-Host 'Power Platform management application is already registered.'
+        return
+    }
+
+    Write-Host 'Registering the provisioning service principal as a Power Platform management application...'
+    $registrationOutput = New-PowerAppManagementApp -ApplicationId $ServicePrincipalSettings.ApplicationId 2>&1
+    $registrationText = ($registrationOutput | Out-String)
+    if ($registrationText -match '(?im)(^|\s)(error:|failed|forbidden|authorization)') {
+        throw "Power Platform management-application registration failed. Response: $registrationText"
+    }
+    Write-Host 'Power Platform management application registration completed.'
+}
+
 function Ensure-PacAuthentication([string]$ProfileName, $ServicePrincipalSettings) {
     if ($ServicePrincipalSettings) {
         Write-Host 'Creating a non-interactive Power Platform CLI service-principal profile...'
@@ -370,6 +415,7 @@ Write-Host "Schema prerequisite solution: $($schemaSolution.schemaUniqueName)"
 
 $servicePrincipalSettings = Get-ServicePrincipalSettings $configuration.project.servicePrincipal
 Ensure-PacAuthentication $configuration.project.authProfileName $servicePrincipalSettings
+Ensure-PowerPlatformManagementApp $servicePrincipalSettings
 
 # Fresh name/domain ensure that an execution can never reuse a previous environment.
 $stamp = Get-Date -Format 'yyyyMMddHHmmss'
