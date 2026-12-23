@@ -725,6 +725,59 @@ and Choose shows **Claude Opus 5.**
 
    ![](../Copilot-Studio/Images/config2.png)
 
+1. Click **Save** and then click on **Publish**.
+
+   ![](../Copilot-Studio/Images/publish.png)
+
+1. Open edge and click [Outlook](https://outlook.cloud.microsoft/mail)
+
+1. Sign-in with provided credentials.
+
+1. Click on new mail and Enter 
+
+   - To: <Your alias>
+   - Subject: ```Supplier B - Response to CAL-CM-001 RFP```
+   - Body: ``` Dear Caldova Procurement Team,
+               Please find attached our response to CAL-CM-001, Version 1.0, for your contract manufacturing requirements.
+               Attachments: Supplier_B_Bid_Submission_CAL-CM-001_Workshop_Sample.docx
+               Regards,
+               Supplier B.
+               ```
+1. Send attachment from local.
+
+1. This will trigger above created **workflow**.
+
+1. Navigate back to Agents section and click on **Activity** then click on **Refresh**.
+
+   ![](../Copilot-Studio/Images/activity.png)
+
+1. You will receive an email and enter below content:
+
+   - **Reviewer decision**: ```Hold - pending valid evidence```
+   - **Reviewer Comments**:   ```Could you please provide proper evidence for further process```
+ 
+      Click on **Submit**.
+
+   ![](../Copilot-Studio/Images/reviewdecision.png)
+
+1. Once flow got completed, please navigate back to **powerapps** portal and click on **Tables** and navigate to **BidEvaluationResults** table.
+
+>**NOTE:** Make sure that you are in correct **environment**.
+
+   ![](../Copilot-Studio/Images/powerapps.png)
+
+1. Select **BidEvaluationResults** table and you can observe new row got added.
+
+
+
+---
+
+# Topic 3: Describe the App in the Language of the Work
+
+
+
+### Activity 2.1 – Start from the Supplier Email
+
 
 
 
