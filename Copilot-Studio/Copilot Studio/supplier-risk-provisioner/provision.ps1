@@ -36,6 +36,29 @@ function Require-Command([string]$Name, [string]$Help) {
     }
 }
 
+function Test-PowerPlatformCli([string]$Path) {
+    $versionOutput = & $Path --version 2>&1
+    $versionExitCode = $LASTEXITCODE
+    $versionText = ($versionOutput | Out-String)
+    if ($versionExitCode -ne 0 -or $versionText -match '(?i)(No Microsoft\.PowerApps\.CLI has been installed|pac install latest|^Error:)') {
+        return $false
+    }
+    return $versionText -match '(?i)Version:'
+}
+
+function Install-PowerPlatformCliPayload([string]$Path) {
+    Write-Host 'Completing the Power Platform CLI installation...'
+    $installOutput = & $Path install latest 2>&1
+    $installExitCode = $LASTEXITCODE
+    $installText = ($installOutput | Out-String)
+    if ($installExitCode -ne 0 -or $installText -match '(?im)(^|\s)(error:|failed|No Microsoft\.PowerApps\.CLI has been installed)') {
+        throw "Power Platform CLI payload installation failed. PAC response: $installText"
+    }
+    if (-not (Test-PowerPlatformCli $Path)) {
+        throw 'Power Platform CLI launcher is present but its payload is unavailable. Run "pac install latest" from a visible PowerShell window, then rerun provision.ps1.'
+    }
+}
+
 function Ensure-PowerPlatformCli {
     $script:PacExecutable = $null
     $pacCommand = Get-Command pac -ErrorAction SilentlyContinue
@@ -48,8 +71,13 @@ function Ensure-PowerPlatformCli {
             $script:PacExecutable = $standardPacPath
         }
     }
-    if ($script:PacExecutable) {
+    if ($script:PacExecutable -and (Test-PowerPlatformCli $script:PacExecutable)) {
         Write-Host "Power Platform CLI found: $script:PacExecutable"
+        return
+    }
+    if ($script:PacExecutable) {
+        Install-PowerPlatformCliPayload $script:PacExecutable
+        Write-Host "Power Platform CLI ready: $script:PacExecutable"
         return
     }
 
@@ -72,7 +100,10 @@ function Ensure-PowerPlatformCli {
     if (-not $script:PacExecutable) {
         throw 'Power Platform CLI was installed, but pac.exe is not available to this PowerShell session. Restart the shell once and rerun the same command; no project setting or data change is required.'
     }
-    Write-Host "Power Platform CLI installed: $script:PacExecutable"
+    if (-not (Test-PowerPlatformCli $script:PacExecutable)) {
+        Install-PowerPlatformCliPayload $script:PacExecutable
+    }
+    Write-Host "Power Platform CLI ready: $script:PacExecutable"
 }
 
 function Get-ServicePrincipalSettings($ServicePrincipalConfig) {
@@ -96,6 +127,51 @@ function Get-ServicePrincipalSettings($ServicePrincipalConfig) {
         }
     }
     return @{ TenantId = $tenantId; ApplicationId = $applicationId; ClientSecret = $clientSecret }
+}
+
+function Ensure-PowerPlatformManagementApp($ServicePrincipalSettings) {
+    if (-not $ServicePrincipalSettings) {
+        throw 'A service principal is required to register the Power Platform management application.'
+    }
+
+    $moduleName = 'Microsoft.PowerApps.Administration.PowerShell'
+    $module = Get-Module -ListAvailable -Name $moduleName | Sort-Object Version -Descending | Select-Object -First 1
+    if (-not $module) {
+        Write-Host 'Installing the Power Platform Administration PowerShell module for the current user...'
+        Install-Module -Name $moduleName -Scope CurrentUser -Repository PSGallery -Force -AllowClobber -ErrorAction Stop
+        $module = Get-Module -ListAvailable -Name $moduleName | Sort-Object Version -Descending | Select-Object -First 1
+    }
+    if (-not $module) {
+        throw 'The Power Platform Administration PowerShell module was not available after installation.'
+    }
+    Import-Module $module.Path -ErrorAction Stop
+
+    Write-Host 'Authenticating the Power Platform management module with the provisioning service principal...'
+    $authOutput = Add-PowerAppsAccount -Endpoint prod -TenantID $ServicePrincipalSettings.TenantId -ApplicationId $ServicePrincipalSettings.ApplicationId -ClientSecret $ServicePrincipalSettings.ClientSecret -UseSystemBrowser $false 2>&1
+    $authText = ($authOutput | Out-String).Replace($ServicePrincipalSettings.ClientSecret, '[REDACTED]')
+    if ($authText -match '(?im)(^|\s)(error:|failed|AADSTS\d+|authorization)') {
+        throw "Power Platform management-module authentication failed. Response: $authText"
+    }
+
+    $existing = $null
+    try {
+        $existing = Get-PowerAppManagementApp -ApplicationId $ServicePrincipalSettings.ApplicationId -ErrorAction Stop
+    } catch {
+        # A missing registration is the only expected lookup failure. New-PowerAppManagementApp below provides the authoritative result.
+        $existing = $null
+    }
+    if ($existing) {
+        Write-Host 'Power Platform management application is already registered.'
+        return
+    }
+
+    Write-Host 'Registering the provisioning service principal as a Power Platform management application...'
+    $registrationOutput = New-PowerAppManagementApp -ApplicationId $ServicePrincipalSettings.ApplicationId 2>&1
+    $registrationText = ($registrationOutput | Out-String)
+    if ($registrationText -match '(?im)(^|\s)(error:|failed|forbidden|authorization)') {
+        throw "Power Platform management-application registration failed. Response: $registrationText"
+    }
+    Write-Host 'Power Platform management application registration completed.'
 }
 
 function Ensure-PacAuthentication([string]$ProfileName, $ServicePrincipalSettings) {
@@ -339,6 +415,7 @@ Write-Host "Schema prerequisite solution: $($schemaSolution.schemaUniqueName)"
 
 $servicePrincipalSettings = Get-ServicePrincipalSettings $configuration.project.servicePrincipal
 Ensure-PacAuthentication $configuration.project.authProfileName $servicePrincipalSettings
+Ensure-PowerPlatformManagementApp $servicePrincipalSettings
 
 # Fresh name/domain ensure that an execution can never reuse a previous environment.
 $stamp = Get-Date -Format 'yyyyMMddHHmmss'
