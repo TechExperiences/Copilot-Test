@@ -2,7 +2,10 @@
 
 Now that you have completed the envisioning **Whiteboard session** and identified key business opportunities, it is time to move from ideas to a working prototype. Explore how a intelligent solution can bring the envisioned scenario to life, validate its potential, and demonstrate how it could work in practice.
 
+## **Pre-Requisites**
+
 ## **Topic 1 - Describe the Job and Define Good Evidence**
+Establish the Bid Evaluation Agent with structured Requirement Coverage and Evidence Verification skills to ensure systematic, evidence-based supplier evaluation. Configure Dataverse Procurement Data for retrieving approved RFP requirements and supplier information. Integrate Supplier Risk Agent to provide additional supplier and facility risk context while maintaining human oversight and procurement decision controls.
 
 ### **Activity 1.1: Create the Bid Evaluation Agent**
 
@@ -188,6 +191,7 @@ and Choose shows **Claude Opus 5.**
 ---
 
 # Topic 2: Capture the Bid and Reuse the Agent
+Implement an automated Copilot Workflow to capture supplier RFP submissions through email, classify incoming requests, extract and process bid attachments, and invoke the Bid Evaluation Agent. Automate requirement-wise evaluation against RFP R1–R4, capture evidence gaps and supplier risks, and generate structured evaluation results with human review escalation while keeping final procurement decisions under authorized human control.
 
 ### Activity 2.1 – Start from the Supplier Email
 
@@ -231,7 +235,8 @@ and Choose shows **Claude Opus 5.**
 
    ![](../Copilot-Studio/Images/variableset.png)
 
-1. Repeat Same procedure for 
+1. Similarly, create the variables listed below and connect them sequentially in the specified order. 
+
    - Initialize varEvaluationFindings: Variable Name: **varEvaluationFindings** and Type: **String**.
    - Initialize varAttachmentNames: Variable Name: **varAttachmentNames** and Type: **String**.
    - Initialize varSupplierName: Variable Name: **varSupplierName** and Type: **String**.
@@ -773,10 +778,9 @@ and Choose shows **Claude Opus 5.**
 ---
 
 # Topic 3: Describe the App in the Language of the Work
+Implement the next stage of the Caldova procurement solution by integrating the evaluated bid results, supplier and facility risk insights, and supporting evidence into a structured review process. Ensure evaluation findings, compliance gaps, risk flags, and human review outcomes are captured consistently, with final procurement decisions remaining under authorized human control.
 
-
-
-### Activity 2.1 – Start from the Supplier Email
+### Activity 3.1 – Start from the Supplier Email
 
 
 
