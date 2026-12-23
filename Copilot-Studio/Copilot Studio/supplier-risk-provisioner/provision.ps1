@@ -36,6 +36,29 @@ function Require-Command([string]$Name, [string]$Help) {
     }
 }
 
+function Test-PowerPlatformCli([string]$Path) {
+    $versionOutput = & $Path --version 2>&1
+    $versionExitCode = $LASTEXITCODE
+    $versionText = ($versionOutput | Out-String)
+    if ($versionExitCode -ne 0 -or $versionText -match '(?i)(No Microsoft\.PowerApps\.CLI has been installed|pac install latest|^Error:)') {
+        return $false
+    }
+    return $versionText -match '(?i)Version:'
+}
+
+function Install-PowerPlatformCliPayload([string]$Path) {
+    Write-Host 'Completing the Power Platform CLI installation...'
+    $installOutput = & $Path install latest 2>&1
+    $installExitCode = $LASTEXITCODE
+    $installText = ($installOutput | Out-String)
+    if ($installExitCode -ne 0 -or $installText -match '(?im)(^|\s)(error:|failed|No Microsoft\.PowerApps\.CLI has been installed)') {
+        throw "Power Platform CLI payload installation failed. PAC response: $installText"
+    }
+    if (-not (Test-PowerPlatformCli $Path)) {
+        throw 'Power Platform CLI launcher is present but its payload is unavailable. Run "pac install latest" from a visible PowerShell window, then rerun provision.ps1.'
+    }
+}
+
 function Ensure-PowerPlatformCli {
     $script:PacExecutable = $null
     $pacCommand = Get-Command pac -ErrorAction SilentlyContinue
@@ -48,8 +71,13 @@ function Ensure-PowerPlatformCli {
             $script:PacExecutable = $standardPacPath
         }
     }
-    if ($script:PacExecutable) {
+    if ($script:PacExecutable -and (Test-PowerPlatformCli $script:PacExecutable)) {
         Write-Host "Power Platform CLI found: $script:PacExecutable"
+        return
+    }
+    if ($script:PacExecutable) {
+        Install-PowerPlatformCliPayload $script:PacExecutable
+        Write-Host "Power Platform CLI ready: $script:PacExecutable"
         return
     }
 
@@ -72,7 +100,10 @@ function Ensure-PowerPlatformCli {
     if (-not $script:PacExecutable) {
         throw 'Power Platform CLI was installed, but pac.exe is not available to this PowerShell session. Restart the shell once and rerun the same command; no project setting or data change is required.'
     }
-    Write-Host "Power Platform CLI installed: $script:PacExecutable"
+    if (-not (Test-PowerPlatformCli $script:PacExecutable)) {
+        Install-PowerPlatformCliPayload $script:PacExecutable
+    }
+    Write-Host "Power Platform CLI ready: $script:PacExecutable"
 }
 
 function Get-ServicePrincipalSettings($ServicePrincipalConfig) {

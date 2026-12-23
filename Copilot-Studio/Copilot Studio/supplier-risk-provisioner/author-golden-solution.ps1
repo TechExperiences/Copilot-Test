@@ -50,6 +50,27 @@ function Assert-DefaultHttpsBrowser {
     throw 'Windows has no default browser registered for HTTPS. The Default apps settings page was opened: select Microsoft Edge or Google Chrome and choose Set default, then rerun author-golden-solution.ps1. This is required by the Microsoft MCP bridge and cannot be safely set by the project script.'
 }
 
+function Test-PowerPlatformCli([string]$Path) {
+    $versionOutput = & $Path --version 2>&1
+    $versionExitCode = $LASTEXITCODE
+    $versionText = ($versionOutput | Out-String)
+    if ($versionExitCode -ne 0 -or $versionText -match '(?i)(No Microsoft\.PowerApps\.CLI has been installed|pac install latest|^Error:)') { return $false }
+    return $versionText -match '(?i)Version:'
+}
+
+function Install-PowerPlatformCliPayload([string]$Path) {
+    Write-Host 'Completing the Power Platform CLI installation...'
+    $installOutput = & $Path install latest 2>&1
+    $installExitCode = $LASTEXITCODE
+    $installText = ($installOutput | Out-String)
+    if ($installExitCode -ne 0 -or $installText -match '(?im)(^|\s)(error:|failed|No Microsoft\.PowerApps\.CLI has been installed)') {
+        throw "Power Platform CLI payload installation failed. PAC response: $installText"
+    }
+    if (-not (Test-PowerPlatformCli $Path)) {
+        throw 'Power Platform CLI launcher is present but its payload is unavailable. Run "pac install latest" from a visible PowerShell window, then rerun author-golden-solution.ps1.'
+    }
+}
+
 function Ensure-PowerPlatformCli {
     $script:PacExecutable = $null
     $pacCommand = Get-Command pac -ErrorAction SilentlyContinue
@@ -58,7 +79,8 @@ function Ensure-PowerPlatformCli {
         $standardPacPath = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerAppsCLI\pac.cmd'
         if (Test-Path -LiteralPath $standardPacPath) { $script:PacExecutable = $standardPacPath }
     }
-    if ($script:PacExecutable) { Write-Host "Power Platform CLI found: $script:PacExecutable"; return }
+    if ($script:PacExecutable -and (Test-PowerPlatformCli $script:PacExecutable)) { Write-Host "Power Platform CLI found: $script:PacExecutable"; return }
+    if ($script:PacExecutable) { Install-PowerPlatformCliPayload $script:PacExecutable; Write-Host "Power Platform CLI ready: $script:PacExecutable"; return }
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
         throw 'Power Platform CLI is missing and WinGet is unavailable. Install Microsoft.PowerAppsCLI, then rerun this command.'
     }
@@ -68,6 +90,8 @@ function Ensure-PowerPlatformCli {
     $standardPacPath = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerAppsCLI\pac.cmd'
     if (Test-Path -LiteralPath $standardPacPath) { $script:PacExecutable = $standardPacPath }
     if (-not $script:PacExecutable) { throw 'Power Platform CLI was installed but is not available to this PowerShell session. Restart once and rerun this command.' }
+    if (-not (Test-PowerPlatformCli $script:PacExecutable)) { Install-PowerPlatformCliPayload $script:PacExecutable }
+    Write-Host "Power Platform CLI ready: $script:PacExecutable"
 }
 
 function Get-ServicePrincipalSettings($ServicePrincipalConfig) {
