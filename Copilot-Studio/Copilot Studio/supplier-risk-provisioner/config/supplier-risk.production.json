@@ -11,12 +11,15 @@
       "dataverseRole": "System Administrator"
     },
     "environment": {
-      "type": "Developer",
+      "type": "Production",
       "region": "unitedstates",
       "currency": "USD",
       "language": "English",
       "environmentAdminUpnEnvironmentVariable": "SUPPLIER_RISK_ENVIRONMENT_ADMIN_UPN",
       "environmentAdminRole": "System Administrator",
+      "developerType": "Developer",
+      "developerNamePrefix": "Studio-Workshop-Dev",
+      "developerDomainPrefix": "studioworkshopdev",
       "namePrefix": "Studio-Workshop",
       "domainPrefix": "studioworkshop",
       "reuseExisting": false,

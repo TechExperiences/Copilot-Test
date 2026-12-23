@@ -1,10 +1,11 @@
 # Supplier Risk provisioner
 
-Configuration-driven deployment for a fresh Power Platform Production environment on every execution.
+Configuration-driven deployment that first creates a Developer environment through the provisioning service principal and otherwise falls back to a fresh Production environment.
 
 ## Safety behavior
 
-- `reuseExisting` is `false`: every run generates a new timestamped environment name and domain.
+- The provisioner first asks the service principal to create a fresh **Developer** environment. No human Power Apps sign-in or personal Developer environment is required.
+- If that Developer creation request fails, the provisioner creates a fresh **Production** environment using the existing Production configuration, then deploys the same solution into it.
 - `./provision.ps1` is the deployment command and creates cloud resources only after the complete golden solution passes its integrity checks.
 - Both agents are published when the golden solution is authored, because their `publish` settings are `true` in configuration. The deployment artifact therefore carries their published versions into each new environment.
 - No credential, token, client secret, or personal access token is stored in this project.
@@ -15,7 +16,7 @@ Configuration-driven deployment for a fresh Power Platform Production environmen
 ./provision.ps1
 ```
 
-This command is the non-interactive deployment path. It validates the schema-prerequisite and golden-solution packages before creating any environment, creates a fresh environment, assigns the application-user and configured human-admin roles, imports the schema prerequisite, waits until all six Dataverse tables are resolvable by the new environment, creates a service-principal-owned Dataverse connection, imports the complete solution with its workflow connection references bound to that connection, and loads the 22 Dataverse rows. It does not use MCP, open a browser, or publish the agent.
+This command is the non-interactive deployment path. It validates the schema-prerequisite and golden-solution packages, first creates a Developer environment through the service principal, and only falls back to a fresh Production environment if that Developer create request fails. It then assigns the application-user and configured human-admin roles, imports the schema prerequisite, waits until all six Dataverse tables are resolvable, creates a service-principal-owned Dataverse connection, imports the complete solution with its workflow connection references bound to that connection, and loads the 22 Dataverse rows. It does not use MCP, open a browser, or publish the agent.
 
 The imported solution contains two separate, published agents: **Supplier Risk Agent**, with only the Get Supplier Risk Context workflow and its approved SharePoint knowledge source; and **Final Recommendation Agent**, which intentionally contains only its configured instructions. It has no tools, workflows, knowledge sources, connected agents, web search, or memory.
 
