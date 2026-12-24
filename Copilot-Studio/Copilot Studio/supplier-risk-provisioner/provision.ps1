@@ -312,11 +312,29 @@ function Get-SchemaSolution([string]$ConfigurationPath) {
     }
 }
 
-function Import-SchemaSolution([string]$EnvironmentUrl, $SchemaSolution) {
-    Write-Host "Importing the Dataverse schema prerequisite into $EnvironmentUrl..."
-    $importOutput = & $script:PacExecutable solution import --environment $EnvironmentUrl --path $SchemaSolution.artifactPath --publish-changes --async --max-async-wait-time 60 2>&1
+function Invoke-SolutionImportWithAsyncFallback([string]$Label, [string[]]$SynchronousArguments) {
+    $asynchronousArguments = @($SynchronousArguments) + @('--async', '--max-async-wait-time', '60')
+    $importOutput = & $script:PacExecutable @asynchronousArguments 2>&1
     $importExitCode = $LASTEXITCODE
     $importText = ($importOutput | Out-String)
+
+    # Some organizations disable asynchronous solution jobs. The failed async
+    # request creates no import job, so retrying the exact same import without
+    # --async continues in this environment instead of creating another one.
+    if ($importText -match '(?i)Async operations are currently disabled for this organization\.?') {
+        Write-Warning "$Label import cannot run asynchronously in this organization. Retrying the same import synchronously in the current environment..."
+        $importOutput = & $script:PacExecutable @SynchronousArguments 2>&1
+        $importExitCode = $LASTEXITCODE
+        $importText = ($importOutput | Out-String)
+    }
+    return @{ ExitCode = $importExitCode; Text = $importText }
+}
+
+function Import-SchemaSolution([string]$EnvironmentUrl, $SchemaSolution) {
+    Write-Host "Importing the Dataverse schema prerequisite into $EnvironmentUrl..."
+    $importResult = Invoke-SolutionImportWithAsyncFallback 'Schema prerequisite' @('solution', 'import', '--environment', $EnvironmentUrl, '--path', $SchemaSolution.artifactPath, '--publish-changes')
+    $importExitCode = $importResult.ExitCode
+    $importText = $importResult.Text
     if ($importExitCode -ne 0 -or $importText -match '(?im)(^|\s)(error:|failed|forbidden|authorization)') {
         if ([string]::IsNullOrWhiteSpace($importText)) { $importText = 'No diagnostic detail was returned by PAC.' }
         throw "Schema prerequisite import failed. PAC response: $importText"
@@ -374,9 +392,9 @@ function Import-GoldenSolution([string]$EnvironmentUrl, $GoldenSolution, [string
     # --activate-plugins activates both plug-ins and imported cloud workflows.
     # --publish-changes alone publishes solution customizations but can leave
     # agent-callable workflows inactive in a newly created environment.
-    $importOutput = & $script:PacExecutable solution import --environment $EnvironmentUrl --path $GoldenSolution.artifactPath --settings-file $TargetSettingsPath --activate-plugins --publish-changes --async --max-async-wait-time 60 2>&1
-    $importExitCode = $LASTEXITCODE
-    $importText = ($importOutput | Out-String)
+    $importResult = Invoke-SolutionImportWithAsyncFallback 'Golden solution' @('solution', 'import', '--environment', $EnvironmentUrl, '--path', $GoldenSolution.artifactPath, '--settings-file', $TargetSettingsPath, '--activate-plugins', '--publish-changes')
+    $importExitCode = $importResult.ExitCode
+    $importText = $importResult.Text
     # The solution package can be imported while Copilot Studio refuses to
     # activate agent-callable flows.  This is a tenant/environment capacity
     # prerequisite, not an import syntax problem. Stop before seed data is

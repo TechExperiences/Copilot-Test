@@ -83,7 +83,7 @@ The deployment contains two signed packages:
 1. `sra-supplier-risk-schema.zip` contains only the six Dataverse tables and four lookup relationships.
 2. `sra-supplier-risk-golden.zip` contains the agents, workflows, connection reference, and the complete solution.
 
-On a fresh environment, Power Platform can take time to expose newly imported table metadata to a Dataverse connector. Importing the workflows before that metadata is available can cause `InvalidOpenApiFlow` / `GetMetadataForGetEntity` errors. The provisioner now imports the schema package first and polls the Dataverse metadata endpoint for every table. It imports the connector-dependent golden package only after that check succeeds. This is automatic within the same `./provision.ps1` command.
+On a fresh environment, Power Platform can take time to expose newly imported table metadata to a Dataverse connector. Importing the workflows before that metadata is available can cause `InvalidOpenApiFlow` / `GetMetadataForGetEntity` errors. The provisioner imports the schema package first and polls the Dataverse metadata endpoint for every table. It imports the connector-dependent golden package only after that check succeeds. If the organization rejects PAC asynchronous solution jobs, the provisioner retries that same package synchronously in the current environment, rather than creating another environment. This is automatic within the same `./provision.ps1` command.
 
 ## Workflows
 
