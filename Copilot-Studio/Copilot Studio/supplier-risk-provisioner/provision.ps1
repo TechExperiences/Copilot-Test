@@ -288,51 +288,6 @@ function Get-ConfiguredEnvironmentAdministratorUpn($EnvironmentConfig) {
     return $administratorUpn
 }
 
-function New-FreshEnvironmentAttempt($EnvironmentConfig, $ServicePrincipalSettings, [string]$EnvironmentType, [string]$NamePrefix, [string]$DomainPrefix) {
-    $stamp = Get-Date -Format 'yyyyMMddHHmmss'
-    $environmentName = "$NamePrefix-$stamp"
-    $domain = "$DomainPrefix$stamp".ToLowerInvariant()
-
-    Write-Host "Creating $EnvironmentType environment: $environmentName"
-    $createOutput = & $script:PacExecutable admin create --name $environmentName --type $EnvironmentType --region $EnvironmentConfig.region --currency $EnvironmentConfig.currency --domain $domain --json 2>&1
-    $createExitCode = $LASTEXITCODE
-    $createText = ($createOutput | Out-String)
-    if ($createExitCode -ne 0 -or $createText -match '(?im)(^|\s)(error:|AADSTS\d+|does not have permission|forbidden|authorization)') {
-        $safeDetail = $createText.Replace($ServicePrincipalSettings.ClientSecret, '[REDACTED]').Trim()
-        if ($safeDetail.Length -gt 1500) { $safeDetail = $safeDetail.Substring(0, 1500) + ' …' }
-        if ([string]::IsNullOrWhiteSpace($safeDetail)) { $safeDetail = 'No diagnostic detail was returned by PAC.' }
-        return @{ Created = $false; Name = $environmentName; Error = $safeDetail }
-    }
-
-    Write-Host "Resolving the new $EnvironmentType environment..."
-    $environmentUrl = $null
-    $environmentId = $null
-    $deadline = (Get-Date).AddMinutes(30)
-    do {
-        $listed = & $script:PacExecutable admin list --name $environmentName --json
-        if ($LASTEXITCODE -eq 0) {
-            try {
-                $records = $listed | ConvertFrom-Json
-                $record = @($records | Where-Object { $_.Environment -eq $environmentName -or $_.DisplayName -eq $environmentName -or $_.Name -eq $environmentName }) | Select-Object -First 1
-                if ($record) {
-                    $environmentUrl = $record.EnvironmentUrl
-                    if (-not $environmentUrl) { $environmentUrl = $record.Url }
-                    $environmentId = $record.EnvironmentId
-                    if (-not $environmentId) { $environmentId = $record.Id }
-                }
-            } catch {
-                Write-Verbose 'Environment list output was not ready for JSON parsing yet.'
-            }
-        }
-        if (-not $environmentUrl) { Start-Sleep -Seconds 15 }
-    } while (-not $environmentUrl -and (Get-Date) -lt $deadline)
-
-    if (-not $environmentUrl -or -not $environmentId) {
-        throw "The $EnvironmentType environment was created but its Dataverse URL was not available within 30 minutes. Production fallback was not started because a Developer environment may already exist."
-    }
-    return @{ Created = $true; Id = $environmentId; Url = $environmentUrl; Name = $environmentName }
-}
-
 function Get-GoldenSolution([string]$ConfigurationPath) {
     $verificationOutput = & python "$PSScriptRoot\scripts\verify_golden_solution.py" $ConfigurationPath 2>&1
     if ($LASTEXITCODE -ne 0) {
@@ -451,7 +406,7 @@ $goldenSolution = Get-GoldenSolution $Config
 
 Write-Host "`nSupplier Risk provisioner"
 Write-Host "Fresh environment per execution: $(-not $configuration.project.environment.reuseExisting)"
-Write-Host "Environment strategy: Developer first; $($configuration.project.environment.type) fallback"
+Write-Host "Environment type: $($configuration.project.environment.type)"
 $allAgents = @($configuration.agent) + @($configuration.additionalAgents)
 Write-Host "Agent publication enabled: $((@($allAgents | Where-Object { $_.publish }).Count) -gt 0)"
 Write-Host "Agents in golden solution: $($allAgents.displayName -join ', ')"
@@ -462,26 +417,50 @@ $servicePrincipalSettings = Get-ServicePrincipalSettings $configuration.project.
 Ensure-PacAuthentication $configuration.project.authProfileName $servicePrincipalSettings
 Ensure-PowerPlatformManagementApp $servicePrincipalSettings
 
-$developerType = if ($configuration.project.environment.developerType) { $configuration.project.environment.developerType } else { 'Developer' }
-$developerNamePrefix = if ($configuration.project.environment.developerNamePrefix) { $configuration.project.environment.developerNamePrefix } else { "$($configuration.project.environment.namePrefix)-Dev" }
-$developerDomainPrefix = if ($configuration.project.environment.developerDomainPrefix) { $configuration.project.environment.developerDomainPrefix } else { "$($configuration.project.environment.domainPrefix)dev" }
-$developerAttempt = New-FreshEnvironmentAttempt $configuration.project.environment $servicePrincipalSettings $developerType $developerNamePrefix $developerDomainPrefix
+# Fresh name/domain ensure that an execution can never reuse a previous environment.
+$stamp = Get-Date -Format 'yyyyMMddHHmmss'
+$environmentName = "$($configuration.project.environment.namePrefix)-$stamp"
+$domain = "$($configuration.project.environment.domainPrefix)$stamp".ToLowerInvariant()
 
-if ($developerAttempt.Created) {
-    $environmentName = $developerAttempt.Name
-    $environmentId = $developerAttempt.Id
-    $environmentUrl = $developerAttempt.Url
-    Write-Host "Developer environment created successfully. Production fallback skipped."
-} else {
-    Write-Warning "Developer environment creation failed: $($developerAttempt.Error)"
-    Write-Host "Falling back to a fresh $($configuration.project.environment.type) environment."
-    $productionAttempt = New-FreshEnvironmentAttempt $configuration.project.environment $servicePrincipalSettings $configuration.project.environment.type $configuration.project.environment.namePrefix $configuration.project.environment.domainPrefix
-    if (-not $productionAttempt.Created) {
-        throw "Developer environment creation failed, and Production fallback creation also failed. Developer: $($developerAttempt.Error) Production: $($productionAttempt.Error)"
+Write-Host "Creating fresh environment: $environmentName"
+$environmentCreateOutput = & $script:PacExecutable admin create --name $environmentName --type $configuration.project.environment.type --region $configuration.project.environment.region --currency $configuration.project.environment.currency --domain $domain --json 2>&1
+$environmentCreateExitCode = $LASTEXITCODE
+$environmentCreateText = ($environmentCreateOutput | Out-String)
+if ($environmentCreateExitCode -ne 0 -or $environmentCreateText -match '(?im)(^|\s)(error:|AADSTS\d+|does not have permission|forbidden|authorization)') {
+    $safeCreateDetail = $environmentCreateText.Replace($servicePrincipalSettings.ClientSecret, '[REDACTED]').Trim()
+    if ($safeCreateDetail.Length -gt 1500) { $safeCreateDetail = $safeCreateDetail.Substring(0, 1500) + ' …' }
+    if ($environmentCreateText -match '(?i)does not have permission') {
+        throw 'Environment creation was denied. The service principal authenticated successfully but lacks Power Platform BusinessAppPlatform environment-creation authorization in this tenant.'
     }
-    $environmentName = $productionAttempt.Name
-    $environmentId = $productionAttempt.Id
-    $environmentUrl = $productionAttempt.Url
+    if ([string]::IsNullOrWhiteSpace($safeCreateDetail)) { $safeCreateDetail = 'No diagnostic detail was returned by PAC.' }
+    throw "Environment creation failed before a new environment was created. PAC response: $safeCreateDetail"
+}
+
+Write-Host 'Resolving the newly created environment...'
+$environmentUrl = $null
+$environmentId = $null
+$deadline = (Get-Date).AddMinutes(30)
+do {
+    $listed = & $script:PacExecutable admin list --name $environmentName --json
+    if ($LASTEXITCODE -eq 0) {
+        try {
+            $records = $listed | ConvertFrom-Json
+            $record = @($records | Where-Object { $_.Environment -eq $environmentName -or $_.DisplayName -eq $environmentName -or $_.Name -eq $environmentName }) | Select-Object -First 1
+            if ($record) {
+                $environmentUrl = $record.EnvironmentUrl
+                if (-not $environmentUrl) { $environmentUrl = $record.Url }
+                $environmentId = $record.EnvironmentId
+                if (-not $environmentId) { $environmentId = $record.Id }
+            }
+        } catch {
+            Write-Verbose 'Environment list output was not ready for JSON parsing yet.'
+        }
+    }
+    if (-not $environmentUrl) { Start-Sleep -Seconds 15 }
+} while (-not $environmentUrl -and (Get-Date) -lt $deadline)
+
+if (-not $environmentUrl -or -not $environmentId) {
+    throw 'The environment was created but its Dataverse URL was not available within 30 minutes.'
 }
 
 Write-Host "Target Dataverse: $environmentUrl"
